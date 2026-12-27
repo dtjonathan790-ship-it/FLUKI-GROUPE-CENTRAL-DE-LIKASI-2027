@@ -15,7 +15,7 @@ h2{font-size:19px;color:var(--g);margin:0 0 12px}h3{font-size:16px;margin:14px 0
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8d0;border-radius:8px;background:white;font:inherit}textarea{min-height:78px}
 button{border:0;border-radius:9px;background:var(--g2);color:white;padding:10px 13px;font-weight:bold;cursor:pointer}
 button.secondary{background:#e5ece7;color:var(--g)}button.danger{background:#a52a22}
-nav,.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}nav{overflow:auto;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}nav button{white-space:nowrap}
+nav,.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:7px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}nav button{width:100%;min-width:0;text-align:center;white-space:normal}
 .hidden{display:none!important}.notice{padding:11px;border-radius:9px;background:#edf5ef;color:var(--g);margin:10px 0}.error{background:#fff0ef;color:#a42318}
 .pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#edf5ef;color:var(--g);font-size:12px;font-weight:bold}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:#edf3ef;color:var(--g)}
