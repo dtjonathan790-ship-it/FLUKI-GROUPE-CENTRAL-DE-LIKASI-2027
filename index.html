@@ -1,4 +1,3 @@
-HTML
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -42,9 +41,20 @@ th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;font-size:
 th{background:#edf3ef;color:var(--g)}
 .newsitem{padding:10px 0;border-bottom:1px solid var(--line)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat-box{background:#edf5ef;border-radius:10px;padding:15px;text-align:center}
+.stat-number{font-size:30px;font-weight:bold;color:var(--g);display:block;margin:5px 0}
+.stat-label{font-size:12px;color:var(--muted)}
+
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.footer-signature{background:var(--g);color:white;padding:20px 12px;margin-top:15px}
+.footer-signature strong{display:block;color:#e5d6ad;font-size:15px;margin-top:8px}
+.footer-signature small{color:#e5d6ad}
+
 @media(max-width:600px){
 .row{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:1fr 1fr}
 header h1{font-size:18px}
 }
 @media print{
@@ -67,24 +77,55 @@ main{padding:0}
 
 <div id="status" class="notice">Connexion à Firebase…</div>
 
+<!-- ESPACE PUBLIC -->
+
 <section class="card" id="publicHome">
 <h2>Actualités et informations</h2>
 <p>Bienvenue au Groupe Central de Likasi. Consultez les informations et actualités publiées.</p>
+
 <div id="publicNews">Chargement…</div>
+
+<h3>Consultations de l'application</h3>
+
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">CONSULTATIONS TOTALES</span>
+<strong class="stat-number" id="totalVisits">0</strong>
+</div>
+
+<div class="stat-box">
+<span class="stat-label">VISITEURS UNIQUES</span>
+<strong class="stat-number" id="uniqueVisitors">0</strong>
+</div>
+</div>
+
+<p class="muted" style="font-size:11px;text-align:center">
+Statistiques de fréquentation de l'application.
+</p>
 </section>
+
+<!-- CONNEXION -->
 
 <section class="card" id="loginCard">
 <h2>Espace administrateur</h2>
 <p class="muted">Connexion réservée à l’administration.</p>
+
 <form id="loginForm">
 <label>E-mail</label>
 <input id="email" type="email" autocomplete="username" value="dtjonathan790@gmail.com" required>
+
 <label>Mot de passe</label>
 <input id="password" type="password" autocomplete="current-password" required>
-<div class="actions"><button>Se connecter</button></div>
+
+<div class="actions">
+<button>Se connecter</button>
+</div>
 </form>
+
 <div id="loginError" class="notice error hidden"></div>
 </section>
+
+<!-- ADMINISTRATION -->
 
 <section id="adminArea" class="hidden">
 
@@ -112,8 +153,10 @@ main{padding:0}
 <form id="newsForm">
 <label>Titre</label>
 <input id="newsTitle" maxlength="120" required>
+
 <label>Message</label>
 <textarea id="newsBody" required></textarea>
+
 <div class="actions">
 <button id="newsSubmit">Publier</button>
 <button type="button" class="secondary hidden" id="cancelNewsEdit">Annuler</button>
@@ -135,6 +178,7 @@ main{padding:0}
 <label>Nom complet</label>
 <input id="memberName" required>
 </div>
+
 <div>
 <label>Partition</label>
 <select id="memberPart">
@@ -146,6 +190,7 @@ main{padding:0}
 </select>
 </div>
 </div>
+
 <div class="actions">
 <button id="memberSubmit">Ajouter le membre</button>
 <button type="button" class="secondary hidden" id="cancelMemberEdit">Annuler</button>
@@ -153,6 +198,7 @@ main{padding:0}
 </form>
 
 <div id="membersList"></div>
+
 <div class="actions no-print">
 <button class="secondary" onclick="window.print()">Imprimer la liste</button>
 </div>
@@ -172,6 +218,7 @@ main{padding:0}
 
 <label>Dates des séances (une date par ligne)</label>
 <textarea id="activityDates" required placeholder="2027-01-02&#10;2027-01-05&#10;2027-01-07"></textarea>
+
 <small>Format à saisir : AAAA-MM-JJ. L’évaluation de l’activité se fait après toutes ses séances.</small>
 
 <div class="actions">
@@ -189,11 +236,14 @@ main{padding:0}
 
 <section class="card tab hidden" id="evaluationTab">
 <h2>Évaluation générale cumulative</h2>
+
 <p class="muted">Toutes les séances de toutes les activités sont cumulées. Présent et en retard comptent comme participation. Absent et absence justifiée ne comptent pas.</p>
+
 <div class="actions">
 <button id="calculateBtn">Calculer l’évaluation</button>
 <button class="secondary" onclick="window.print()">Imprimer / PDF</button>
 </div>
+
 <div id="evaluationResults"></div>
 </section>
 
@@ -201,8 +251,11 @@ main{padding:0}
 
 <section class="card tab hidden" id="productionTab">
 <h2>Membres admissibles aux productions</h2>
+
 <p class="muted">Seuil d’admissibilité : 75 % de participation cumulée.</p>
+
 <div id="productionResults">Calculez d’abord l’évaluation générale.</div>
+
 <div class="actions">
 <button class="secondary" onclick="window.print()">Imprimer / PDF</button>
 </div>
@@ -211,16 +264,27 @@ main{padding:0}
 </section>
 </main>
 
-<footer>FLUKI GROUPE CENTRAL DE LIKASI · Héritage du Saint-Esprit</footer>
+<!-- SIGNATURE -->
+
+<footer>
+<div class="footer-signature">
+<div>FLUKI GROUPE CENTRAL DE LIKASI</div>
+<small>HÉRITAGE DU SAINT-ESPRIT</small>
+<strong>Conçu par Jonathan S. M</strong>
+<small>2027</small>
+</div>
+</footer>
 
 <script type="module">
 
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
 import{
 getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut
 }from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 import{
-getDatabase,ref,get,set,push,remove
+getDatabase,ref,get,set,push,remove,runTransaction
 }from"https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 /* CONFIGURATION FIREBASE EXISTANTE */
@@ -236,9 +300,11 @@ appId:"1:739607488171:web:8d9aae7d08e184ccf079ee"
 };
 
 const ADMIN="dtjonathan790@gmail.com";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
+
 const $=id=>document.getElementById(id);
 
 const parts=["FLÛTE 1","FLÛTE 2","FLÛTE 3","FLÛTE 4","BATTERIE"];
@@ -259,6 +325,105 @@ let editingMember=null;
 let editingActivity=null;
 let loading=false;
 
+/* ==================================
+   COMPTEUR DES CONSULTATIONS
+================================== */
+
+function getVisitorId(){
+
+const storageKey="fluki_gc_visitor_id";
+
+try{
+let id=localStorage.getItem(storageKey);
+
+if(!id){
+id=crypto.randomUUID?
+crypto.randomUUID():
+"visitor_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+
+localStorage.setItem(storageKey,id);
+}
+
+return id;
+
+}catch(e){
+
+return "visitor_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+
+}
+
+}
+
+async function loadVisitStats(){
+
+try{
+
+const totalSnap=await get(ref(db,"publicStats/totalVisits"));
+const uniqueSnap=await get(ref(db,"publicStats/uniqueVisitors"));
+
+$("totalVisits").textContent=totalSnap.val()||0;
+$("uniqueVisitors").textContent=uniqueSnap.val()||0;
+
+}catch(e){
+
+console.warn("Lecture des statistiques impossible :",e.message);
+
+}
+
+}
+
+async function registerVisit(){
+
+try{
+
+const visitorId=getVisitorId();
+
+const visitorRef=ref(db,"publicStats/visitors/"+visitorId);
+
+/* Chaque ouverture de l'application augmente le total. */
+
+await runTransaction(
+ref(db,"publicStats/totalVisits"),
+current=>(current||0)+1
+);
+
+/* Un navigateur ne compte qu'une seule fois
+   parmi les visiteurs uniques. */
+
+const result=await runTransaction(
+visitorRef,
+current=>{
+if(current===null){
+return{
+firstVisit:Date.now()
+};
+}
+return;
+}
+);
+
+if(result.committed){
+
+await runTransaction(
+ref(db,"publicStats/uniqueVisitors"),
+current=>(current||0)+1
+);
+
+}
+
+await loadVisitStats();
+
+}catch(e){
+
+console.error("Compteur de visites :",e.message);
+
+}
+
+}
+
+/* Enregistrement de la consultation publique. */
+registerVisit();
+
 /* OUTILS */
 
 function status(t,error=false){
@@ -268,11 +433,18 @@ $("status").classList.toggle("error",error);
 
 function dateText(d){
 if(!d)return"";
+
 const x=new Date(d+"T00:00:00");
+
 if(isNaN(x))return d;
+
 let s=x.toLocaleDateString("fr-FR",{
-weekday:"long",day:"2-digit",month:"long",year:"numeric"
+weekday:"long",
+day:"2-digit",
+month:"long",
+year:"numeric"
 });
+
 return s.charAt(0).toUpperCase()+s.slice(1);
 }
 
@@ -306,12 +478,15 @@ $("cancelActivityEdit").classList.add("hidden");
 }
 
 function tab(id){
+
 document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+
 $(id).classList.remove("hidden");
 
 if(id==="membersTab")renderMembers();
 if(id==="rehearsalsTab")renderActivities();
 if(id==="newsTab")renderAdminNews();
+
 }
 
 document.querySelectorAll("[data-tab]").forEach(b=>{
@@ -321,10 +496,13 @@ b.onclick=()=>tab(b.dataset.tab);
 /* CHARGEMENT FIREBASE */
 
 async function load(){
+
 if(loading)return;
+
 loading=true;
 
 try{
+
 const [m,a,n]=await Promise.all([
 get(ref(db,"members")),
 get(ref(db,"rehearsals")),
@@ -341,20 +519,28 @@ renderMembers();
 renderActivities();
 
 status("Données Firebase chargées.");
+
 }catch(e){
+
 status("Erreur Firebase : "+e.message,true);
 throw e;
+
 }finally{
+
 loading=false;
+
 }
+
 }
 
 /* ACTUALITÉS PUBLIQUES */
 
 function renderPublicNews(){
+
 let l=entries(news).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
 
 $("publicNews").innerHTML=l.length?
+
 l.map(n=>`
 <article class="newsitem">
 <h3>${esc(n.title)}</h3>
@@ -362,12 +548,15 @@ l.map(n=>`
 <small>${new Date(n.createdAt||Date.now()).toLocaleString("fr-FR")}</small>
 </article>
 `).join("")
+
 :"<p class='muted'>Aucune actualité publiée pour le moment.</p>";
+
 }
 
 /* GESTION DES ACTUALITÉS */
 
 function renderAdminNews(){
+
 $("adminNews").innerHTML=entries(news)
 .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))
 .map(n=>`
@@ -381,9 +570,11 @@ $("adminNews").innerHTML=entries(news)
 </div>
 </div>
 `).join("")||"<p>Aucune actualité.</p>";
+
 }
 
 $("newsForm").onsubmit=async e=>{
+
 e.preventDefault();
 
 const title=$("newsTitle").value.trim();
@@ -392,57 +583,92 @@ const body=$("newsBody").value.trim();
 if(!title||!body)return;
 
 try{
+
 if(editingNews){
+
 const old=news[editingNews]||{};
+
 await set(ref(db,"public/news/"+editingNews),{
-...old,title,body,createdAt:old.createdAt||Date.now(),updatedAt:Date.now()
+...old,
+title,
+body,
+createdAt:old.createdAt||Date.now(),
+updatedAt:Date.now()
 });
+
 }else{
+
 await set(push(ref(db,"public/news")),{
-title,body,createdAt:Date.now()
+title,
+body,
+createdAt:Date.now()
 });
+
 }
 
 resetNews();
 await load();
-}catch(err){showError(err.message)}
+
+}catch(err){
+showError(err.message);
+}
+
 };
 
 $("cancelNewsEdit").onclick=resetNews;
 
 $("adminNews").addEventListener("click",async e=>{
+
 const edit=e.target.closest("[data-edit-news]");
 const del=e.target.closest("[data-del-news]");
 
 if(edit){
+
 const id=edit.dataset.editNews;
 const n=news[id];
+
 if(!n)return;
 
 editingNews=id;
+
 $("newsTitle").value=n.title||"";
 $("newsBody").value=n.body||"";
+
 setButton($("newsSubmit"),"Enregistrer les modifications");
 $("cancelNewsEdit").classList.remove("hidden");
+
 $("newsForm").scrollIntoView({behavior:"smooth"});
+
 }
 
 if(del){
+
 const id=del.dataset.delNews;
+
 if(!confirm("Supprimer définitivement cette actualité ?"))return;
 
 try{
+
 await remove(ref(db,"public/news/"+id));
+
 if(editingNews===id)resetNews();
+
 await load();
-}catch(err){showError(err.message)}
+
+}catch(err){
+showError(err.message);
 }
+
+}
+
 });
 
 /* GESTION DES MEMBRES */
 
 function renderMembers(){
+
 $("membersList").innerHTML=parts.map(p=>{
+
 let l=entries(members)
 .filter(m=>m.partition===p)
 .sort((a,b)=>(a.name||"").localeCompare(b.name||""));
@@ -451,7 +677,9 @@ return`
 <h3>${p} (${l.length})</h3>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Nom complet</th><th class="no-print">Action</th></tr></thead>
+<thead>
+<tr><th>Nom complet</th><th class="no-print">Action</th></tr>
+</thead>
 <tbody>
 ${l.map(m=>`
 <tr>
@@ -465,10 +693,13 @@ ${l.map(m=>`
 </tbody>
 </table>
 </div>`;
+
 }).join("");
+
 }
 
 $("memberForm").onsubmit=async e=>{
+
 e.preventDefault();
 
 const name=$("memberName").value.trim();
@@ -477,57 +708,89 @@ const partition=$("memberPart").value;
 if(!name)return;
 
 try{
+
 if(editingMember){
+
 const old=members[editingMember]||{};
+
 await set(ref(db,"members/"+editingMember),{
-...old,name,partition,updatedAt:Date.now()
+...old,
+name,
+partition,
+updatedAt:Date.now()
 });
+
 }else{
+
 await set(push(ref(db,"members")),{
-name,partition,createdAt:Date.now()
+name,
+partition,
+createdAt:Date.now()
 });
+
 }
 
 resetMember();
 await load();
-}catch(err){showError(err.message)}
+
+}catch(err){
+showError(err.message);
+}
+
 };
 
 $("cancelMemberEdit").onclick=resetMember;
 
 $("membersList").addEventListener("click",async e=>{
+
 const edit=e.target.closest("[data-edit-member]");
 const del=e.target.closest("[data-del-member]");
 
 if(edit){
+
 const id=edit.dataset.editMember;
 const m=members[id];
+
 if(!m)return;
 
 editingMember=id;
+
 $("memberName").value=m.name||"";
 $("memberPart").value=m.partition||"FLÛTE 1";
+
 setButton($("memberSubmit"),"Enregistrer les modifications");
 $("cancelMemberEdit").classList.remove("hidden");
+
 $("memberForm").scrollIntoView({behavior:"smooth"});
+
 }
 
 if(del){
+
 const id=del.dataset.delMember;
 
 if(!confirm("Supprimer ce membre ? Ses anciennes présences enregistrées seront conservées dans les registres."))return;
 
 try{
+
 await remove(ref(db,"members/"+id));
+
 if(editingMember===id)resetMember();
+
 await load();
-}catch(err){showError(err.message)}
+
+}catch(err){
+showError(err.message);
 }
+
+}
+
 });
 
 /* GESTION DES ACTIVITÉS */
 
 function renderActivities(){
+
 $("activitiesList").innerHTML=entries(activities)
 .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))
 .map(a=>`
@@ -544,9 +807,11 @@ ${(a.sessions||[]).map(s=>dateText(s.date)).join(" · ")}
 </div>
 </div>
 `).join("")||"<p>Aucune activité créée.</p>";
+
 }
 
 $("activityForm").onsubmit=async e=>{
+
 e.preventDefault();
 
 const name=$("activityName").value.trim();
@@ -558,44 +823,60 @@ $("activityDates").value.split(/\n|,/)
 )];
 
 if(!name||!dates.length){
+
 alert("Indiquez le nom et au moins une date.");
 return;
+
 }
 
 if(dates.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(new Date(d+"T00:00:00").getTime()))){
+
 alert("Utilisez des dates valides au format AAAA-MM-JJ.");
 return;
+
 }
 
 try{
 
 if(editingActivity){
+
 const old=activities[editingActivity];
+
 if(!old)return;
 
 const oldSessions=old.sessions||[];
 const usedKeys=new Set();
 
 const sessions=dates.sort().map((date,i)=>{
+
 const matching=oldSessions.find((s,j)=>
 s.date===date&&!usedKeys.has(s.key||String(j))
 );
 
 if(matching){
+
 const oldIndex=oldSessions.indexOf(matching);
 const key=matching.key||String(oldIndex);
+
 usedKeys.add(key);
+
 return{...matching,date,key};
+
 }
 
 return{
 date,
 key:"s_"+Date.now()+"_"+i+"_"+Math.random().toString(36).slice(2,7)
 };
+
 });
 
 await set(ref(db,"rehearsals/"+editingActivity),{
-...old,name,songs,sessions,updatedAt:Date.now()
+...old,
+name,
+songs,
+sessions,
+updatedAt:Date.now()
 });
 
 }else{
@@ -608,28 +889,43 @@ key:"s_"+Date.now()+"_"+i+"_"+Math.random().toString(36).slice(2,7)
 }));
 
 await set(ref(db,"rehearsals/"+id),{
-name,songs,sessions,createdAt:Date.now(),attendance:{}
+name,
+songs,
+sessions,
+createdAt:Date.now(),
+attendance:{}
 });
 
 }
 
 const createdId=editingActivity;
+
 resetActivity();
+
 await load();
 
 if(createdId){
+
 await openRegister(createdId);
+
 }else{
+
 const newest=entries(activities).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+
 if(newest)await openRegister(newest.id);
+
 }
 
-}catch(err){showError(err.message)}
+}catch(err){
+showError(err.message);
+}
+
 };
 
 $("cancelActivityEdit").onclick=resetActivity;
 
 $("activitiesList").addEventListener("click",async e=>{
+
 const open=e.target.closest("[data-open]");
 const edit=e.target.closest("[data-edit-activity]");
 const del=e.target.closest("[data-del-activity]");
@@ -639,43 +935,65 @@ await openRegister(open.dataset.open);
 }
 
 if(edit){
+
 const id=edit.dataset.editActivity;
 const a=activities[id];
+
 if(!a)return;
 
 editingActivity=id;
+
 $("activityName").value=a.name||"";
 $("activitySongs").value=a.songs||"";
+
 $("activityDates").value=(a.sessions||[])
 .map(s=>s.date).join("\n");
 
 setButton($("activitySubmit"),"Enregistrer les modifications");
+
 $("cancelActivityEdit").classList.remove("hidden");
+
 $("activityForm").scrollIntoView({behavior:"smooth"});
+
 }
 
 if(del){
+
 const id=del.dataset.delActivity;
 
 if(!confirm("Supprimer cette activité et toutes ses présences ? Cette opération est irréversible."))return;
 
 try{
+
 await remove(ref(db,"rehearsals/"+id));
+
 if(currentActivity===id){
+
 currentActivity=null;
 $("attendanceArea").classList.add("hidden");
+
 }
+
 if(editingActivity===id)resetActivity();
+
 await load();
-}catch(err){showError(err.message)}
+
+}catch(err){
+showError(err.message);
 }
+
+}
+
 });
 
 /* REGISTRE DE PRÉSENCE */
 
 async function openRegister(id){
+
 currentActivity=id;
+
 const a=activities[id];
+
 if(!a)return;
 
 const list=entries(members).sort((x,y)=>
@@ -686,8 +1004,10 @@ parts.indexOf(x.partition)-parts.indexOf(y.partition)||
 const sessions=a.sessions||[];
 
 if(!sessions.length){
+
 alert("Cette activité ne contient aucune séance.");
 return;
+
 }
 
 $("attendanceArea").classList.remove("hidden");
@@ -732,36 +1052,48 @@ ${list.map(m=>`
 <button id="saveRegister">Enregistrer les présences</button>
 <button class="secondary" id="printRegister">Imprimer</button>
 </div>
+
 <div id="registerMsg" class="notice hidden"></div>
 </div>`;
 
 async function fill(){
+
 const i=Number($("sessionSelect").value);
 const session=sessions[i];
 const key=session.key||String(i);
 
 const snap=await get(ref(db,`rehearsals/${id}/attendance/${key}`));
+
 let saved=snap.val()||{};
 
 /* Compatibilité avec les anciens registres utilisant les indices. */
+
 if(!snap.exists()&&session.key){
+
 const legacy=await get(ref(db,`rehearsals/${id}/attendance/${i}`));
+
 saved=legacy.val()||{};
+
 }
 
 document.querySelectorAll("[data-presence]").forEach(el=>{
 el.value=saved[el.dataset.presence]||"absent";
 });
+
 }
 
 $("sessionSelect").onchange=fill;
+
 await fill();
 
 $("saveRegister").onclick=async()=>{
+
 try{
+
 const i=Number($("sessionSelect").value);
 const session=sessions[i];
 const key=session.key||String(i);
+
 const data={};
 
 document.querySelectorAll("[data-presence]").forEach(el=>{
@@ -771,15 +1103,22 @@ data[el.dataset.presence]=el.value;
 await set(ref(db,`rehearsals/${id}/attendance/${key}`),data);
 
 const msg=$("registerMsg");
+
 msg.textContent="Présences enregistrées avec succès.";
 msg.classList.remove("hidden");
 
 await load();
-}catch(err){showError(err.message)}
+
+}catch(err){
+showError(err.message);
+}
+
 };
 
 $("printRegister").onclick=()=>window.print();
+
 $("attendanceArea").scrollIntoView({behavior:"smooth"});
+
 }
 
 /* ÉVALUATION GÉNÉRALE CUMULATIVE */
@@ -789,17 +1128,27 @@ function calculate(){
 let sessions=[];
 
 for(const [aid,a] of Object.entries(activities)){
+
 (a.sessions||[]).forEach((s,i)=>{
-sessions.push({aid,i,key:s.key||String(i)});
+
+sessions.push({
+aid,
+i,
+key:s.key||String(i)
 });
+
+});
+
 }
 
 const total=sessions.length;
 
 return entries(members).map(m=>{
+
 let attended=0;
 
 sessions.forEach(s=>{
+
 const activity=activities[s.aid];
 const attendance=activity?.attendance||{};
 
@@ -810,6 +1159,7 @@ v=attendance[String(s.i)]?.[m.id];
 }
 
 if(v==="present"||v==="late")attended++;
+
 });
 
 const percent=total?Math.round(attended/total*100):0;
@@ -826,24 +1176,32 @@ eligible:total>0&&percent>=75
 parts.indexOf(a.partition)-parts.indexOf(b.partition)||
 (a.name||"").localeCompare(b.name||"")
 );
+
 }
 
 function productionHTML(rows){
+
 const ok=rows.filter(r=>r.eligible);
 
 return`
 <div class="notice">${ok.length} membre(s) admissible(s) sur ${rows.length}.</div>
+
 ${parts.map(p=>{
+
 const l=ok.filter(m=>m.partition===p);
+
 return`
 <h3>${p} (${l.length})</h3>
 <ul>
 ${l.map(m=>`<li>${esc(m.name)} — ${m.percent}%</li>`).join("")||"<li>Aucun membre admissible</li>"}
 </ul>`;
+
 }).join("")}`;
+
 }
 
 $("calculateBtn").onclick=()=>{
+
 const rows=calculate();
 const total=rows[0]?.total||0;
 
@@ -876,57 +1234,88 @@ ${rows.map(r=>`
 </div>`;
 
 $("productionResults").innerHTML=productionHTML(rows);
+
 };
 
 /* CONNEXION ADMINISTRATEUR */
 
 $("loginForm").onsubmit=async e=>{
+
 e.preventDefault();
+
 $("loginError").classList.add("hidden");
 
 try{
+
 await signInWithEmailAndPassword(
 auth,
 $("email").value.trim(),
 $("password").value
 );
+
 }catch(err){
+
 $("loginError").textContent="Connexion impossible : "+(err.code||err.message);
 $("loginError").classList.remove("hidden");
+
 }
+
 };
 
 $("logoutBtn").onclick=async()=>{
+
 try{
+
 await signOut(auth);
-}catch(err){showError(err.message)}
+
+}catch(err){
+showError(err.message);
+}
+
 };
 
 $("refreshBtn").onclick=async()=>{
+
 try{
+
 await load();
-}catch(err){showError(err.message)}
+await loadVisitStats();
+
+}catch(err){
+showError(err.message);
+}
+
 };
 
 onAuthStateChanged(auth,async user=>{
+
 const ok=!!user&&user.email?.toLowerCase()===ADMIN.toLowerCase();
 
 $("adminArea").classList.toggle("hidden",!ok);
 $("loginCard").classList.toggle("hidden",ok);
 
 if(user&&!ok){
+
 await signOut(auth);
+
 $("loginError").textContent="Ce compte n’est pas autorisé.";
 $("loginError").classList.remove("hidden");
+
 }
 
 try{
+
 await load();
+
 }catch(e){
+
 status("Erreur Firebase : "+e.message,true);
+
 }
+
 });
 
 </script>
 </body>
 </html>
+
