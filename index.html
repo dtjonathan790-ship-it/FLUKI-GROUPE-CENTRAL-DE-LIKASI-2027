@@ -1,3 +1,5 @@
+
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -49,9 +51,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 .photo-cell{min-width:190px}
 .order-buttons{display:inline-flex;gap:4px;margin-right:5px}
 .order-buttons button{padding:6px 9px}
-#attendanceArea .card{margin-top:15px}
+#attendanceArea .card,#publicAttendanceArea .card{margin-top:15px}
 #printZone{display:none}
-
+.status-present{color:#176b4d;font-weight:bold}
+.status-late{color:#9a6b13;font-weight:bold}
+.status-absent{color:#a52a22;font-weight:bold}
+.status-justified{color:#526c8b;font-weight:bold}
 @media(max-width:600px){
  .row{grid-template-columns:1fr}
  header h1{font-size:18px}
@@ -91,11 +96,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <main>
 <div id="status" class="notice">Chargement des informations…</div>
 
-<!-- ESPACE PUBLIC -->
 <section id="publicArea">
  <section class="card">
   <h2>Bienvenue au Groupe Central de Likasi</h2>
-  <p class="muted">Actualités, membres, répétitions, évaluations et productions du FLUKI Groupe Central.</p>
+  <p class="muted">Actualités, membres, répétitions, registres, évaluations et productions du FLUKI Groupe Central.</p>
   <label>Recherche générale</label>
   <input id="publicSearch" placeholder="Rechercher un membre, une actualité, une répétition…">
   <div id="publicSearchResults"></div>
@@ -105,6 +109,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
   <button class="active" data-public-tab="publicNewsTab">Actualités</button>
   <button data-public-tab="publicMembersTab">Membres</button>
   <button data-public-tab="publicRehearsalsTab">Répétitions</button>
+  <button data-public-tab="publicRegisterTab">Registres</button>
   <button data-public-tab="publicEvaluationTab">Évaluation</button>
   <button data-public-tab="publicProductionTab">Productions</button>
   <button data-public-tab="publicArchiveTab">Archives</button>
@@ -126,9 +131,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
   <div class="actions no-print"><button class="secondary" onclick="printSection('publicRehearsals','PROGRAMMES DE RÉPÉTITIONS')">Imprimer</button></div>
  </section>
 
+ <section class="card public-tab hidden" id="publicRegisterTab">
+  <h2>Registres de présence</h2>
+  <p class="muted">Tous les membres peuvent consulter les présences et absences de toutes les partitions. La consultation est uniquement en lecture seule.</p>
+  <div id="publicRegisterList"></div>
+  <div id="publicAttendanceArea"></div>
+ </section>
+
  <section class="card public-tab hidden" id="publicEvaluationTab">
   <h2>Évaluation générale cumulative</h2>
-  <p class="muted">Le calcul cumule toutes les séances enregistrées. Présent et en retard comptent comme participation. Absent et absence justifiée ne comptent pas. Le seuil d'admissibilité est de 75 %.</p>
+  <p class="muted">Présent, en retard et absence justifiée comptent comme participation. Seuil d'admissibilité : 75 %.</p>
   <div id="publicEvaluation"></div>
   <div class="actions no-print"><button class="secondary" onclick="printSection('publicEvaluation','ÉVALUATION GÉNÉRALE CUMULATIVE')">Imprimer / PDF</button></div>
  </section>
@@ -142,12 +154,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 
  <section class="card public-tab hidden" id="publicArchiveTab">
   <h2>Archives du Groupe Central</h2>
-  <p class="muted">Consultation des anciennes activités et de leurs registres. Les archives sont en lecture seule.</p>
+  <p class="muted">Consultation des anciennes activités et de leurs registres.</p>
   <div id="publicArchives"></div>
  </section>
 </section>
 
-<!-- ESPACE PRIVÉ ADMIN -->
 <section id="privateArea" class="hidden">
  <section class="card" id="loginCard">
   <h2>Connexion</h2>
@@ -322,7 +333,6 @@ function showAdminTab(id){
 document.querySelectorAll("[data-public-tab]").forEach(b=>b.onclick=()=>showPublicTab(b.dataset.publicTab));
 document.querySelectorAll("[data-admin-tab]").forEach(b=>b.onclick=()=>showAdminTab(b.dataset.adminTab));
 
-/* IMPRESSION CIBLÉE ET FILTRAGE PAR PARTITION */
 window.printSection=function(elementId,object){
  const source=$(elementId);
  if(!source)return;
@@ -356,13 +366,18 @@ function calculate(){
   (a.sessions||[]).forEach((s,i)=>allSessions.push({aid,index:i}));
  }
  return sortedMembers().map(m=>{
-  let attended=0;
+  let present=0,late=0,justified=0,absent=0;
   for(const s of allSessions){
-   const status=activities[s.aid]?.attendance?.[String(s.index)]?.[m.id];
-   if(status==="present"||status==="late")attended++;
+   const status=activities[s.aid]?.attendance?.[String(s.index)]?.[m.id]||"absent";
+   if(status==="present")present++;
+   else if(status==="late")late++;
+   else if(status==="justified")justified++;
+   else absent++;
   }
-  const total=allSessions.length,percent=total?Math.round(attended/total*100):0;
-  return {...m,attended,total,percent,eligible:total>0&&percent>=75};
+  const total=allSessions.length;
+  const attended=present+late+justified;
+  const percent=total?Math.round(attended/total*100):0;
+  return {...m,present,late,justified,absent,attended,total,percent,eligible:total>0&&percent>=75};
  });
 }
 
@@ -382,14 +397,41 @@ function renderPublicRehearsals(){
  const list=entries(activities).filter(a=>!a.archived).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  $("publicRehearsals").innerHTML=list.length?list.map(a=>{
   const sessions=a.sessions||[];
-  return `<article class="newsitem"><h3>${esc(a.name)}</h3>${a.songs?`<p><b>Morceaux :</b> ${esc(a.songs).replace(/\n/g,"<br>")}</p>`:""}<p><b>Séances prévues (${sessions.length}) :</b></p><ul>${sessions.map(s=>`<li>${esc(dateText(s.date))}</li>`).join("")}</ul></article>`;
+  return `<article class="newsitem"><h3>${esc(a.name)}</h3>${a.songs?`<p><b>Morceaux :</b> ${esc(a.songs).replace(/\n/g,"<br>")}</p>`:""}<p><b>Séances prévues (${sessions.length}) :</b></p><ul>${sessions.map(s=>`<li>${esc(dateText(s.date))}</li>`).join("")}</ul><button data-rehearsal-register="${a.id}">Consulter les présences</button></article>`;
  }).join(""):"<p class='muted'>Aucune activité de répétition publiée.</p>";
+ document.querySelectorAll("[data-rehearsal-register]").forEach(b=>b.onclick=()=>{
+  showPublicTab("publicRegisterTab");
+  openRegister(b.dataset.rehearsalRegister,true);
+ });
+}
+
+function renderPublicRegisterList(){
+ const list=entries(activities).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ $("publicRegisterList").innerHTML=list.length?list.map(a=>`
+  <article class="newsitem">
+   <h3>${esc(a.name)}</h3>
+   <p>${a.archived?'<span class="pill">Activité archivée</span>':'<span class="pill">Activité en cours</span>'}</p>
+   <small>${(a.sessions||[]).length} séance(s) prévue(s)</small>
+   <div class="actions"><button data-public-register="${a.id}">Consulter les présences</button></div>
+  </article>
+ `).join(""):"<p class='muted'>Aucune activité enregistrée.</p>";
+ document.querySelectorAll("[data-public-register]").forEach(b=>{
+  b.onclick=()=>openRegister(b.dataset.publicRegister,true);
+ });
 }
 
 function renderEvaluationHTML(rows){
  if(!rows.length)return "<p>Aucun membre n'est encore enregistré.</p>";
  const total=rows[0]?.total||0;
- return `<p><b>${total}</b> séance(s) cumulée(s) · <b>${rows.length}</b> membre(s) · seuil : <b>75 %</b></p><div class="table-wrap"><table><thead><tr><th>Partition</th><th>Membre</th><th>Participation</th><th>Taux</th><th>Résultat</th></tr></thead><tbody>${rows.map(r=>`<tr data-partition="${esc(r.partition)}"><td>${esc(r.partition)}</td><td>${memberNameHTML(r)}</td><td>${r.attended}/${r.total}</td><td>${r.percent}%</td><td>${r.eligible?'<span class="pill">Admissible</span>':(total?"Non admissible":"En attente")}</td></tr>`).join("")}</tbody></table></div>`;
+ return `<p><b>${total}</b> séance(s) cumulée(s) · <b>${rows.length}</b> membre(s) · seuil : <b>75 %</b></p>
+ <div class="table-wrap"><table><thead><tr>
+ <th>Partition</th><th>Membre</th><th>Présent</th><th>Retard</th><th>Abs. justifiée</th><th>Absent</th><th>Participation</th><th>Taux</th><th>Résultat</th>
+ </tr></thead><tbody>${rows.map(r=>`<tr data-partition="${esc(r.partition)}">
+ <td>${esc(r.partition)}</td><td>${memberNameHTML(r)}</td>
+ <td>${r.present}</td><td>${r.late}</td><td>${r.justified}</td><td>${r.absent}</td>
+ <td>${r.attended}/${r.total}</td><td>${r.percent}%</td>
+ <td>${r.eligible?'<span class="pill">Admissible</span>':(total?"Non admissible":"En attente")}</td>
+ </tr>`).join("")}</tbody></table></div>`;
 }
 
 function renderProductionHTML(rows){
@@ -423,7 +465,6 @@ function renderAdminNews(){
  });
 }
 
-/* CLASSEMENT MANUEL DES MEMBRES */
 async function moveMember(id,direction){
  const m=members[id];if(!m)return;
  const list=sortedMembers(m.partition);
@@ -454,18 +495,14 @@ async function uploadMemberPhoto(id,file){
   }
   await loadData();
   setStatus("Photo du membre mise à jour.");
- }catch(e){
-  alert("Impossible d'envoyer la photo : "+e.message);
- }
+ }catch(e){alert("Impossible d'envoyer la photo : "+e.message);}
 }
 
 async function deleteMemberPhoto(id){
  if(!isAdminUser(currentUser)||!confirm("Supprimer la photo de ce membre ?"))return;
  const m=members[id];if(!m)return;
  try{
-  if(m.photoPath){
-   try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){console.warn(e);}
-  }
+  if(m.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){console.warn(e);}}
   await update(ref(db,"members/"+id),{photoURL:null,photoPath:null});
   await loadData();
  }catch(e){alert("Erreur : "+e.message);}
@@ -511,15 +548,11 @@ function renderMembers(){
   if(!parts.includes(partition.trim()))return alert("Partition non reconnue.");
   const newPart=partition.trim();
   const changes={name:name.trim(),partition:newPart};
-  if(newPart!==m.partition){
-   const list=sortedMembers(newPart);
-   changes.order=list.length;
-  }
+  if(newPart!==m.partition){const list=sortedMembers(newPart);changes.order=list.length;}
   await update(ref(db,"members/"+b.dataset.editMember),changes);await loadData();
  });
 }
 
-/* ACTIVITÉS, REGISTRES ET ARCHIVES */
 function renderActivities(){
  const list=entries(activities).filter(a=>!a.archived).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  $("activitiesList").innerHTML=list.map(a=>`
@@ -584,7 +617,7 @@ function renderArchives(){
  </div></div>`).join(""):"<p class='muted'>Aucune activité archivée.</p>";
 
  document.querySelectorAll("[data-public-archive-open]").forEach(b=>b.onclick=()=>{
-  showPublicTab("publicArchiveTab");openRegister(b.dataset.publicArchiveOpen,true);
+  showPublicTab("publicRegisterTab");openRegister(b.dataset.publicArchiveOpen,true);
  });
  document.querySelectorAll("[data-admin-archive-open]").forEach(b=>b.onclick=()=>openRegister(b.dataset.adminArchiveOpen,true));
  document.querySelectorAll("[data-restore-archive]").forEach(b=>b.onclick=async()=>{
@@ -601,19 +634,21 @@ function renderArchives(){
  });
 }
 
-/* REGISTRE : MODE ADMIN OU CONSULTATION PUBLIQUE */
+/* REGISTRE PUBLIC EN LECTURE SEULE OU ADMINISTRATEUR */
 async function openRegister(id,readOnly=false){
  currentActivity=id;
  const a=activities[id];if(!a)return;
- if(readOnly&&!a.archived)return;
  if(!readOnly&&!isAdminUser(currentUser))return;
 
+ const publicView=readOnly&&!isAdminRoute();
+ const area=publicView?$("publicAttendanceArea"):$("attendanceArea");
  const list=sortedMembers();
- $("attendanceArea").classList.remove("hidden");
- $("attendanceArea").innerHTML=`
+
+ area.classList.remove("hidden");
+ area.innerHTML=`
  <div class="card">
   <h2>Registre : ${esc(a.name)}</h2>
-  ${a.archived?'<span class="pill">Archive – consultation</span>':""}
+  ${a.archived?'<span class="pill">Archive – consultation</span>':readOnly?'<span class="pill">Consultation publique</span>':""}
   <p>${esc(a.songs||"")}</p>
   <label>Séance</label>
   <select id="sessionSelect">${(a.sessions||[]).map((s,i)=>`<option value="${i}">${esc(dateText(s.date))}</option>`).join("")}</select>
@@ -637,12 +672,16 @@ async function openRegister(id,readOnly=false){
  </div>`;
 
  async function fill(){
-  const i=$("sessionSelect").value;
+  const select=$("sessionSelect");
+  if(!select)return;
+  const i=select.value;
   const snap=await get(ref(db,`rehearsals/${id}/attendance/${i}`)),saved=snap.val()||{};
   if(readOnly){
    document.querySelectorAll("[data-status-label]").forEach(el=>{
     const v=saved[el.dataset.statusLabel]||"absent";
-    el.textContent=({present:"Présent",late:"En retard",absent:"Absent",justified:"Absence justifiée"})[v]||"Absent";
+    const labels={present:"Présent",late:"En retard",absent:"Absent",justified:"Absence justifiée"};
+    el.textContent=labels[v]||"Absent";
+    el.className=v==="present"?"status-present":v==="late"?"status-late":v==="justified"?"status-justified":"status-absent";
    });
   }else{
    document.querySelectorAll("[data-presence]").forEach(el=>el.value=saved[el.dataset.presence]||"absent");
@@ -653,6 +692,7 @@ async function openRegister(id,readOnly=false){
 
  if(!readOnly){
   $("saveRegister").onclick=async()=>{
+   if(!isAdminUser(currentUser))return alert("Action réservée à l'administrateur.");
    const data={};
    document.querySelectorAll("[data-presence]").forEach(el=>data[el.dataset.presence]=el.value);
    await set(ref(db,`rehearsals/${id}/attendance/${$("sessionSelect").value}`),data);
@@ -661,8 +701,8 @@ async function openRegister(id,readOnly=false){
    await loadData();await fill();
   };
  }
- $("printRegister").onclick=()=>printSection("attendanceArea","REGISTRE DES PRÉSENCES — "+a.name);
- $("attendanceArea").scrollIntoView({behavior:"smooth"});
+ $("printRegister").onclick=()=>printSection(area.id,"REGISTRE DES PRÉSENCES — "+a.name);
+ area.scrollIntoView({behavior:"smooth"});
 }
 
 /* RECHERCHE GÉNÉRALE */
@@ -695,10 +735,10 @@ function runSearch(query,target){
    if(isAdminRoute())showAdminTab("newsTab");else showPublicTab("publicNewsTab");
   }else if(type==="activity"){
    if(isAdminRoute()){showAdminTab("rehearsalsTab");openRegister(id,false);}
-   else showPublicTab("publicRehearsalsTab");
+   else{showPublicTab("publicRegisterTab");openRegister(id,true);}
   }else if(type==="archive"){
    if(isAdminRoute()){showAdminTab("archivesTab");openRegister(id,true);}
-   else{showPublicTab("publicArchiveTab");openRegister(id,true);}
+   else{showPublicTab("publicRegisterTab");openRegister(id,true);}
   }
  });
 }
@@ -714,6 +754,7 @@ async function loadData(){
  renderPublicNews();
  renderPublicMembers();
  renderPublicRehearsals();
+ renderPublicRegisterList();
  renderPublicEvaluation();
  renderArchives();
  if(isAdminUser(currentUser)){
