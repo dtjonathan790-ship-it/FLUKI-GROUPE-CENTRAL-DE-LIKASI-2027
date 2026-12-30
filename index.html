@@ -1,5 +1,4 @@
 
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -282,6 +281,12 @@ const firebaseConfig={
 };
 
 const ADMIN="dtjonathan790@gmail.com";
+
+/* CONFIGURATION CLOUDINARY POUR LES PHOTOS DES MEMBRES */
+const CLOUDINARY_CLOUD_NAME="xshnzzhr";
+const CLOUDINARY_UPLOAD_PRESET="fluki_membres";
+const CLOUDINARY_UPLOAD_URL=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),storage=getStorage(app);
 const $=id=>document.getElementById(id);
 const parts=["FLÛTE 1","FLÛTE 2","FLÛTE 3","FLÛTE 4","BATTERIE"];
@@ -303,7 +308,7 @@ function initials(name){
 }
 function photoHTML(m){
  return m.photoURL
-  ? `<img class="member-photo" src="${esc(m.photoURL)}" alt="Photo de ${esc(m.name)}">`
+  ? `<img class="member-photo" src="${esc(m.photoURL)}" alt="Photo de ${esc(m.name)}" loading="lazy">`
   : `<span class="member-initials">${esc(initials(m.name))}</span>`;
 }
 function memberNameHTML(m){return `${photoHTML(m)}${esc(m.name)}`;}
@@ -477,35 +482,101 @@ async function moveMember(id,direction){
  await loadData();
 }
 
+/* ENVOI DES PHOTOS DES MEMBRES VERS CLOUDINARY */
 async function uploadMemberPhoto(id,file){
  if(!isAdminUser(currentUser))return alert("Action réservée à l'administrateur.");
  if(!file)return;
- if(!file.type.startsWith("image/"))return alert("Choisissez un fichier image.");
- if(file.size>5*1024*1024)return alert("La photo ne doit pas dépasser 5 Mo.");
+
+ const allowedTypes=["image/jpeg","image/png","image/webp"];
+ if(!allowedTypes.includes(file.type)){
+  return alert("Choisissez une photo au format JPG, PNG ou WEBP.");
+ }
+ if(file.size>5*1024*1024){
+  return alert("La photo ne doit pas dépasser 5 Mo.");
+ }
+
  const old=members[id];
+ if(!old)return alert("Membre introuvable.");
+
  try{
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=`memberPhotos/${id}/${Date.now()}_${safeName}`;
-  const fileRef=storageRef(storage,path);
-  await uploadBytes(fileRef,file);
-  const url=await getDownloadURL(fileRef);
-  await update(ref(db,"members/"+id),{photoURL:url,photoPath:path});
-  if(old?.photoPath){
-   try{await deleteObject(storageRef(storage,old.photoPath));}catch(e){console.warn("Ancienne photo non supprimée :",e);}
+  setStatus("Envoi de la photo vers Cloudinary…");
+
+  const formData=new FormData();
+  formData.append("file",file);
+  formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+
+  const response=await fetch(CLOUDINARY_UPLOAD_URL,{
+   method:"POST",
+   body:formData
+  });
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error?.message||"Erreur pendant l'envoi vers Cloudinary.");
   }
+
+  if(!result.secure_url||!result.public_id){
+   throw new Error("Cloudinary n'a pas retourné les informations de la photo.");
+  }
+
+  /* Enregistrement de l'adresse Cloudinary dans Firebase */
+  await update(ref(db,"members/"+id),{
+   photoURL:result.secure_url,
+   photoPublicId:result.public_id,
+   photoPath:null
+  });
+
+  /* Compatibilité : suppression de l'ancienne photo Firebase Storage */
+  if(old.photoPath){
+   try{
+    await deleteObject(storageRef(storage,old.photoPath));
+   }catch(e){
+    console.warn("Ancienne photo Firebase non supprimée :",e);
+   }
+  }
+
   await loadData();
-  setStatus("Photo du membre mise à jour.");
- }catch(e){alert("Impossible d'envoyer la photo : "+e.message);}
+  setStatus("Photo du membre mise à jour avec succès.");
+
+ }catch(e){
+  console.error("Erreur Cloudinary :",e);
+  setStatus("Échec de l'envoi de la photo.",true);
+  alert("Impossible d'envoyer la photo : "+e.message);
+ }
 }
 
+/* RETRAIT DE LA PHOTO DU PROFIL */
 async function deleteMemberPhoto(id){
  if(!isAdminUser(currentUser)||!confirm("Supprimer la photo de ce membre ?"))return;
- const m=members[id];if(!m)return;
+
+ const m=members[id];
+ if(!m)return;
+
  try{
-  if(m.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){console.warn(e);}}
-  await update(ref(db,"members/"+id),{photoURL:null,photoPath:null});
+  /* Suppression de l'ancienne photo Firebase Storage si elle existe */
+  if(m.photoPath){
+   try{
+    await deleteObject(storageRef(storage,m.photoPath));
+   }catch(e){
+    console.warn("Ancienne photo Firebase non supprimée :",e);
+   }
+  }
+
+  /* Retrait des informations photo dans Firebase */
+  await update(ref(db,"members/"+id),{
+   photoURL:null,
+   photoPath:null,
+   photoPublicId:null
+  });
+
   await loadData();
- }catch(e){alert("Erreur : "+e.message);}
+  setStatus("Photo retirée du profil.");
+
+ }catch(e){
+  console.error(e);
+  alert("Erreur : "+e.message);
+ }
 }
 
 function renderMembers(){
@@ -515,7 +586,7 @@ function renderMembers(){
   <tr data-partition="${esc(p)}">
    <td>${memberNameHTML(m)}</td>
    <td class="photo-cell">
-    <input type="file" accept="image/*" data-photo-input="${m.id}">
+    <input type="file" accept="image/jpeg,image/png,image/webp" data-photo-input="${m.id}">
     ${m.photoURL?`<button class="danger" data-delete-photo="${m.id}">Retirer photo</button>`:""}
    </td>
    <td>
@@ -529,7 +600,9 @@ function renderMembers(){
   </tr>`).join("")||"<tr><td colspan='3'>Aucun membre</td></tr>"}</tbody></table></div>`;
  }).join("");
 
- document.querySelectorAll("[data-photo-input]").forEach(el=>el.onchange=()=>uploadMemberPhoto(el.dataset.photoInput,el.files?.[0]));
+ document.querySelectorAll("[data-photo-input]").forEach(el=>el.onchange=()=>{
+  uploadMemberPhoto(el.dataset.photoInput,el.files?.[0]);
+ });
  document.querySelectorAll("[data-delete-photo]").forEach(b=>b.onclick=()=>deleteMemberPhoto(b.dataset.deletePhoto));
  document.querySelectorAll("[data-move-up]").forEach(b=>b.onclick=()=>moveMember(b.dataset.moveUp,-1));
  document.querySelectorAll("[data-move-down]").forEach(b=>b.onclick=()=>moveMember(b.dataset.moveDown,1));
@@ -537,10 +610,17 @@ function renderMembers(){
  document.querySelectorAll("[data-del-member]").forEach(b=>b.onclick=async()=>{
   if(confirm("Supprimer ce membre ? Les anciennes présences liées à son identifiant seront conservées dans les activités.")){
    const m=members[b.dataset.delMember];
-   if(m?.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){}}
-   await remove(ref(db,"members/"+b.dataset.delMember));await loadData();
+
+   /* Compatibilité avec les anciennes photos Firebase Storage */
+   if(m?.photoPath){
+    try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){}
+   }
+
+   await remove(ref(db,"members/"+b.dataset.delMember));
+   await loadData();
   }
  });
+
  document.querySelectorAll("[data-edit-member]").forEach(b=>b.onclick=async()=>{
   const m=members[b.dataset.editMember];if(!m)return;
   const name=prompt("Nom complet :",m.name||"");if(name===null)return;
