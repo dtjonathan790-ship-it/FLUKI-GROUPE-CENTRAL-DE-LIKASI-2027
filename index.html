@@ -60,53 +60,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 
 /* GALERIE DES PHOTOS DES ACTUALITÉS */
 .member-photo,.news-photo{cursor:zoom-in}
-.news-gallery{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
- gap:8px;
- margin:12px 0
-}
-.news-photo{
- width:100%;
- height:150px;
- object-fit:cover;
- border-radius:9px;
- border:1px solid var(--line)
-}
+.news-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}
+.news-photo{width:100%;height:150px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
 .news-preview{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.news-preview img{
- width:90px;
- height:90px;
- object-fit:cover;
- border-radius:8px;
- border:1px solid var(--line)
-}
+.news-preview img{width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+
+/* COMMENTAIRES DES ACTUALITÉS */
+.comment-section{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.comment-item{background:#f3f6f4;border-radius:9px;padding:10px;margin:8px 0}
+.comment-item p{margin:6px 0;overflow-wrap:anywhere}
+.comment-form{display:grid;gap:8px;margin-top:10px}
+.comment-form textarea{min-height:65px}
+.comment-date{font-size:11px;color:var(--muted)}
 
 /* VISUALISEUR DES PHOTOS */
-#imageViewer{
- position:fixed;
- inset:0;
- background:rgba(0,0,0,.94);
- z-index:1000;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:15px
-}
+#imageViewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:1000;display:flex;align-items:center;justify-content:center;padding:15px}
 #imageViewer.hidden{display:none}
-#imageViewer img{
- max-width:100%;
- max-height:85vh;
- object-fit:contain
-}
-#imageViewer button{
- position:absolute;
- top:15px;
- right:15px;
- background:#fff;
- color:#123d30;
- font-size:20px
-}
+#imageViewer img{max-width:100%;max-height:85vh;object-fit:contain}
+#imageViewer button{position:absolute;top:15px;right:15px;background:#fff;color:#123d30;font-size:20px}
 
 @media(max-width:600px){
  .row{grid-template-columns:1fr}
@@ -239,8 +210,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
    <div id="adminSearchResults"></div>
   </div>
 
-  <nav class="no-print">
-   <button data-admin-tab="newsTab">Actualités</button>
+  <nav class="module-nav no-print" id="adminNav">
+   <button class="active" data-admin-tab="newsTab">Actualités</button>
    <button data-admin-tab="membersTab">Membres</button>
    <button data-admin-tab="rehearsalsTab">Répétitions</button>
    <button data-admin-tab="evaluationTab">Évaluation</button>
@@ -255,15 +226,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
     <input id="newsTitle" maxlength="120" required>
     <label>Message</label>
     <textarea id="newsBody" required></textarea>
-
     <label>Photos de l'actualité (plusieurs possibles)</label>
     <input id="newsPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
     <div id="newsPhotoPreview" class="news-preview"></div>
     <small>JPG, PNG ou WEBP · 5 Mo maximum par photo · 20 photos maximum.</small>
-
-    <div class="actions">
-     <button id="publishNewsBtn" type="submit">Publier</button>
-    </div>
+    <div class="actions"><button id="publishNewsBtn" type="submit">Publier</button></div>
    </form>
    <h3>Actualités publiées</h3><div id="adminNews"></div>
   </section>
@@ -328,7 +295,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <footer>FLUKI GROUPE CENTRAL DE LIKASI · Héritage du Saint-Esprit</footer>
 <div id="printZone"></div>
 
-<!-- VISUALISEUR DES PHOTOS -->
 <div id="imageViewer" class="hidden">
  <button type="button" id="closeImageViewer">✕ Fermer</button>
  <img id="viewerImage" src="" alt="Photo agrandie">
@@ -351,8 +317,6 @@ const firebaseConfig={
 };
 
 const ADMIN="dtjonathan790@gmail.com";
-
-/* CONFIGURATION CLOUDINARY */
 const CLOUDINARY_CLOUD_NAME="xshnzzhr";
 const CLOUDINARY_UPLOAD_PRESET="fluki_membres";
 const CLOUDINARY_UPLOAD_URL=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
@@ -383,7 +347,6 @@ function photoHTML(m){
 }
 function memberNameHTML(m){return `${photoHTML(m)}${esc(m.name)}`;}
 
-/* AGRANDISSEMENT DES PHOTOS */
 function openImageViewer(url){
  if(!url)return;
  $("viewerImage").src=url;
@@ -394,18 +357,13 @@ function closeImageViewer(){
  $("viewerImage").src="";
 }
 $("closeImageViewer").onclick=closeImageViewer;
-$("imageViewer").onclick=e=>{
- if(e.target===$("imageViewer"))closeImageViewer();
-};
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeImageViewer();
-});
+$("imageViewer").onclick=e=>{if(e.target===$("imageViewer"))closeImageViewer();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImageViewer();});
 document.addEventListener("click",e=>{
  const img=e.target.closest("img.member-photo,img.news-photo");
  if(img)openImageViewer(img.dataset.fullImage||img.src);
 });
 
-/* AFFICHAGE DES PHOTOS D'ACTUALITÉS */
 function newsImagesHTML(images){
  if(!Array.isArray(images)||!images.length)return "";
  return `<div class="news-gallery">${images.map(img=>{
@@ -414,16 +372,13 @@ function newsImagesHTML(images){
  }).join("")}</div>`;
 }
 
-/* ENVOI DES PHOTOS D'ACTUALITÉS */
 async function uploadNewsPhoto(file){
  const formData=new FormData();
  formData.append("file",file);
  formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
  const response=await fetch(CLOUDINARY_UPLOAD_URL,{method:"POST",body:formData});
  const result=await response.json();
- if(!response.ok||!result.secure_url||!result.public_id){
-  throw new Error(result.error?.message||"Échec de l'envoi d'une photo.");
- }
+ if(!response.ok||!result.secure_url||!result.public_id)throw new Error(result.error?.message||"Échec de l'envoi d'une photo.");
  return {url:result.secure_url,publicId:result.public_id};
 }
 
@@ -448,6 +403,7 @@ function showPublicTab(id){
 }
 function showAdminTab(id){
  document.querySelectorAll(".admin-tab").forEach(x=>x.classList.toggle("hidden",x.id!==id));
+ document.querySelectorAll("#adminNav button").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===id));
 }
 document.querySelectorAll("[data-public-tab]").forEach(b=>b.onclick=()=>showPublicTab(b.dataset.publicTab));
 document.querySelectorAll("[data-admin-tab]").forEach(b=>b.onclick=()=>showAdminTab(b.dataset.adminTab));
@@ -463,9 +419,7 @@ window.printSection=function(elementId,object){
  selected=selected.map(x=>parts[normalizedParts.indexOf(x)]).filter(Boolean);
  if(answer.trim()&&!selected.length)return alert("Aucune partition reconnue.");
  const clone=source.cloneNode(true);
- clone.querySelectorAll("[data-partition]").forEach(el=>{
-  if(!selected.includes(el.dataset.partition))el.remove();
- });
+ clone.querySelectorAll("[data-partition]").forEach(el=>{if(!selected.includes(el.dataset.partition))el.remove();});
  const zone=$("printZone");
  zone.innerHTML=`
   <div class="print-watermark">FLUKI GROUPE CENTRAL DE LIKASI</div>
@@ -478,7 +432,6 @@ window.printSection=function(elementId,object){
  zone.innerHTML="";
 };
 
-/* ÉVALUATION CUMULATIVE */
 function calculate(){
  const allSessions=[];
  for(const [aid,a] of Object.entries(activities)){
@@ -500,6 +453,96 @@ function calculate(){
  });
 }
 
+/* COMMENTAIRES PUBLICS */
+async function loadComments(newsId){
+ const snapshot=await get(ref(db,"public/newsComments/"+newsId));
+ return snapshot.val()||{};
+}
+
+function renderCommentsHTML(newsId,comments){
+ const list=entries(comments).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+ return `
+ <div class="comment-section">
+  <h3>Commentaires (${list.length})</h3>
+  <div>
+   ${list.map(c=>`
+    <div class="comment-item">
+     <b>${esc(c.name)}</b>
+     <p>${esc(c.message).replace(/\n/g,"<br>")}</p>
+     <small class="comment-date">${new Date(c.createdAt||Date.now()).toLocaleString("fr-FR")}</small>
+     ${isAdminUser(currentUser)?`
+      <div class="actions">
+       <button class="danger" data-delete-comment="${esc(newsId)}" data-comment-id="${esc(c.id)}">Supprimer</button>
+      </div>`:""}
+    </div>
+   `).join("")||"<p class='muted'>Aucun commentaire pour le moment.</p>"}
+  </div>
+  <form class="comment-form" data-comment-form="${esc(newsId)}">
+   <label>Votre nom</label>
+   <input name="commentName" maxlength="60" required placeholder="Entrez votre nom">
+   <label>Votre commentaire</label>
+   <textarea name="commentMessage" maxlength="1000" required placeholder="Écrivez votre commentaire..."></textarea>
+   <button type="submit">Publier le commentaire</button>
+  </form>
+ </div>`;
+}
+
+async function renderNewsComments(){
+ const list=entries(news);
+ for(const n of list){
+  const container=Array.from(document.querySelectorAll("[data-news-comments]"))
+   .find(el=>el.dataset.newsComments===n.id);
+  if(!container)continue;
+  try{
+   const comments=await loadComments(n.id);
+   container.innerHTML=renderCommentsHTML(n.id,comments);
+  }catch(error){
+   console.error("Chargement des commentaires :",error);
+   container.innerHTML="<p class='muted'>Les commentaires ne sont pas disponibles actuellement.</p>";
+  }
+ }
+
+ document.querySelectorAll("[data-comment-form]").forEach(form=>{
+  form.onsubmit=async e=>{
+   e.preventDefault();
+   const newsId=form.dataset.commentForm;
+   const name=form.elements.commentName.value.trim();
+   const message=form.elements.commentMessage.value.trim();
+   if(!name||!message)return;
+   if(name.length>60||message.length>1000)return alert("Le nom ou le commentaire est trop long.");
+
+   const button=form.querySelector("button");
+   button.disabled=true;
+   try{
+    const commentRef=push(ref(db,"public/newsComments/"+newsId));
+    await set(commentRef,{name,message,createdAt:Date.now()});
+    form.elements.commentMessage.value="";
+    await renderNewsComments();
+    setStatus("Commentaire publié avec succès.");
+   }catch(error){
+    console.error(error);
+    alert("Impossible de publier le commentaire : "+error.message);
+   }finally{
+    button.disabled=false;
+   }
+  };
+ });
+
+ document.querySelectorAll("[data-delete-comment]").forEach(button=>{
+  button.onclick=async()=>{
+   if(!isAdminUser(currentUser))return;
+   if(!confirm("Supprimer définitivement ce commentaire ?"))return;
+   try{
+    await remove(ref(db,"public/newsComments/"+button.dataset.deleteComment+"/"+button.dataset.commentId));
+    await renderNewsComments();
+    setStatus("Commentaire supprimé.");
+   }catch(error){
+    alert("Suppression impossible : "+error.message);
+   }
+  };
+ });
+}
+
 function renderPublicNews(){
  const list=entries(news).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  $("publicNews").innerHTML=list.length?list.map(n=>`
@@ -508,8 +551,10 @@ function renderPublicNews(){
    <p>${esc(n.body).replace(/\n/g,"<br>")}</p>
    ${newsImagesHTML(n.images)}
    <small>${new Date(n.createdAt||Date.now()).toLocaleString("fr-FR")}</small>
+   <div data-news-comments="${esc(n.id)}"><p class="muted">Chargement des commentaires…</p></div>
   </article>
  `).join(""):"<p class='muted'>Aucune actualité publiée pour le moment.</p>";
+ renderNewsComments();
 }
 
 function renderPublicMembers(){
@@ -526,8 +571,7 @@ function renderPublicRehearsals(){
   return `<article class="newsitem"><h3>${esc(a.name)}</h3>${a.songs?`<p><b>Morceaux :</b> ${esc(a.songs).replace(/\n/g,"<br>")}</p>`:""}<p><b>Séances prévues (${sessions.length}) :</b></p><ul>${sessions.map(s=>`<li>${esc(dateText(s.date))}</li>`).join("")}</ul><button data-rehearsal-register="${a.id}">Consulter les présences</button></article>`;
  }).join(""):"<p class='muted'>Aucune activité de répétition publiée.</p>";
  document.querySelectorAll("[data-rehearsal-register]").forEach(b=>b.onclick=()=>{
-  showPublicTab("publicRegisterTab");
-  openRegister(b.dataset.rehearsalRegister,true);
+  showPublicTab("publicRegisterTab");openRegister(b.dataset.rehearsalRegister,true);
  });
 }
 
@@ -541,23 +585,14 @@ function renderPublicRegisterList(){
    <div class="actions"><button data-public-register="${a.id}">Consulter les présences</button></div>
   </article>
  `).join(""):"<p class='muted'>Aucune activité enregistrée.</p>";
- document.querySelectorAll("[data-public-register]").forEach(b=>{
-  b.onclick=()=>openRegister(b.dataset.publicRegister,true);
- });
+ document.querySelectorAll("[data-public-register]").forEach(b=>{b.onclick=()=>openRegister(b.dataset.publicRegister,true);});
 }
 
 function renderEvaluationHTML(rows){
  if(!rows.length)return "<p>Aucun membre n'est encore enregistré.</p>";
  const total=rows[0]?.total||0;
  return `<p><b>${total}</b> séance(s) cumulée(s) · <b>${rows.length}</b> membre(s) · seuil : <b>75 %</b></p>
- <div class="table-wrap"><table><thead><tr>
- <th>Partition</th><th>Membre</th><th>Présent</th><th>Retard</th><th>Abs. justifiée</th><th>Absent</th><th>Participation</th><th>Taux</th><th>Résultat</th>
- </tr></thead><tbody>${rows.map(r=>`<tr data-partition="${esc(r.partition)}">
- <td>${esc(r.partition)}</td><td>${memberNameHTML(r)}</td>
- <td>${r.present}</td><td>${r.late}</td><td>${r.justified}</td><td>${r.absent}</td>
- <td>${r.attended}/${r.total}</td><td>${r.percent}%</td>
- <td>${r.eligible?'<span class="pill">Admissible</span>':(total?"Non admissible":"En attente")}</td>
- </tr>`).join("")}</tbody></table></div>`;
+ <div class="table-wrap"><table><thead><tr><th>Partition</th><th>Membre</th><th>Présent</th><th>Retard</th><th>Abs. justifiée</th><th>Absent</th><th>Participation</th><th>Taux</th><th>Résultat</th></tr></thead><tbody>${rows.map(r=>`<tr data-partition="${esc(r.partition)}"><td>${esc(r.partition)}</td><td>${memberNameHTML(r)}</td><td>${r.present}</td><td>${r.late}</td><td>${r.justified}</td><td>${r.absent}</td><td>${r.attended}/${r.total}</td><td>${r.percent}%</td><td>${r.eligible?'<span class="pill">Admissible</span>':(total?"Non admissible":"En attente")}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function renderProductionHTML(rows){
@@ -590,6 +625,7 @@ function renderAdminNews(){
  document.querySelectorAll("[data-del-news]").forEach(b=>b.onclick=async()=>{
   if(confirm("Supprimer cette actualité ?")){
    await remove(ref(db,"public/news/"+b.dataset.delNews));
+   await remove(ref(db,"public/newsComments/"+b.dataset.delNews));
    await loadData();
   }
  });
@@ -597,9 +633,7 @@ function renderAdminNews(){
   const n=news[b.dataset.editNews];if(!n)return;
   const title=prompt("Modifier le titre :",n.title||"");if(title===null)return;
   const body=prompt("Modifier le message :",n.body||"");if(body===null)return;
-  await update(ref(db,"public/news/"+b.dataset.editNews),{
-   title:title.trim(),body:body.trim(),updatedAt:Date.now()
-  });
+  await update(ref(db,"public/news/"+b.dataset.editNews),{title:title.trim(),body:body.trim(),updatedAt:Date.now()});
   await loadData();
  });
 }
@@ -616,42 +650,25 @@ async function moveMember(id,direction){
  await loadData();
 }
 
-/* ENVOI DES PHOTOS DES MEMBRES VERS CLOUDINARY */
 async function uploadMemberPhoto(id,file){
  if(!isAdminUser(currentUser))return alert("Action réservée à l'administrateur.");
  if(!file)return;
  const allowedTypes=["image/jpeg","image/png","image/webp"];
  if(!allowedTypes.includes(file.type))return alert("Choisissez une photo au format JPG, PNG ou WEBP.");
  if(file.size>5*1024*1024)return alert("La photo ne doit pas dépasser 5 Mo.");
- const old=members[id];
- if(!old)return alert("Membre introuvable.");
-
+ const old=members[id];if(!old)return alert("Membre introuvable.");
  try{
   setStatus("Envoi de la photo vers Cloudinary…");
-  const formData=new FormData();
-  formData.append("file",file);
-  formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+  const formData=new FormData();formData.append("file",file);formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
   const response=await fetch(CLOUDINARY_UPLOAD_URL,{method:"POST",body:formData});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error?.message||"Erreur pendant l'envoi vers Cloudinary.");
   if(!result.secure_url||!result.public_id)throw new Error("Cloudinary n'a pas retourné les informations de la photo.");
-
-  await update(ref(db,"members/"+id),{
-   photoURL:result.secure_url,
-   photoPublicId:result.public_id,
-   photoPath:null
-  });
-
-  if(old.photoPath){
-   try{await deleteObject(storageRef(storage,old.photoPath));}
-   catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}
-  }
-  await loadData();
-  setStatus("Photo du membre mise à jour avec succès.");
+  await update(ref(db,"members/"+id),{photoURL:result.secure_url,photoPublicId:result.public_id,photoPath:null});
+  if(old.photoPath){try{await deleteObject(storageRef(storage,old.photoPath));}catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}}
+  await loadData();setStatus("Photo du membre mise à jour avec succès.");
  }catch(e){
-  console.error("Erreur Cloudinary :",e);
-  setStatus("Échec de l'envoi de la photo.",true);
-  alert("Impossible d'envoyer la photo : "+e.message);
+  console.error("Erreur Cloudinary :",e);setStatus("Échec de l'envoi de la photo.",true);alert("Impossible d'envoyer la photo : "+e.message);
  }
 }
 
@@ -659,19 +676,10 @@ async function deleteMemberPhoto(id){
  if(!isAdminUser(currentUser)||!confirm("Supprimer la photo de ce membre ?"))return;
  const m=members[id];if(!m)return;
  try{
-  if(m.photoPath){
-   try{await deleteObject(storageRef(storage,m.photoPath));}
-   catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}
-  }
-  await update(ref(db,"members/"+id),{
-   photoURL:null,photoPath:null,photoPublicId:null
-  });
-  await loadData();
-  setStatus("Photo retirée du profil.");
- }catch(e){
-  console.error(e);
-  alert("Erreur : "+e.message);
- }
+  if(m.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}}
+  await update(ref(db,"members/"+id),{photoURL:null,photoPath:null,photoPublicId:null});
+  await loadData();setStatus("Photo retirée du profil.");
+ }catch(e){console.error(e);alert("Erreur : "+e.message);}
 }
 
 function renderMembers(){
@@ -680,24 +688,12 @@ function renderMembers(){
   return `<h3>${p} (${list.length})</h3><div class="table-wrap"><table><thead><tr><th>Nom complet</th><th>Photo</th><th>Actions</th></tr></thead><tbody>${list.map((m,i)=>`
   <tr data-partition="${esc(p)}">
    <td>${memberNameHTML(m)}</td>
-   <td class="photo-cell">
-    <input type="file" accept="image/jpeg,image/png,image/webp" data-photo-input="${m.id}">
-    ${m.photoURL?`<button class="danger" data-delete-photo="${m.id}">Retirer photo</button>`:""}
-   </td>
-   <td>
-    <span class="order-buttons">
-     <button class="secondary" data-move-up="${m.id}" ${i===0?"disabled":""}>↑</button>
-     <button class="secondary" data-move-down="${m.id}" ${i===list.length-1?"disabled":""}>↓</button>
-    </span>
-    <button class="secondary" data-edit-member="${m.id}">Modifier</button>
-    <button class="danger" data-del-member="${m.id}">Supprimer</button>
-   </td>
+   <td class="photo-cell"><input type="file" accept="image/jpeg,image/png,image/webp" data-photo-input="${m.id}">${m.photoURL?`<button class="danger" data-delete-photo="${m.id}">Retirer photo</button>`:""}</td>
+   <td><span class="order-buttons"><button class="secondary" data-move-up="${m.id}" ${i===0?"disabled":""}>↑</button><button class="secondary" data-move-down="${m.id}" ${i===list.length-1?"disabled":""}>↓</button></span><button class="secondary" data-edit-member="${m.id}">Modifier</button><button class="danger" data-del-member="${m.id}">Supprimer</button></td>
   </tr>`).join("")||"<tr><td colspan='3'>Aucun membre</td></tr>"}</tbody></table></div>`;
  }).join("");
 
- document.querySelectorAll("[data-photo-input]").forEach(el=>el.onchange=()=>{
-  uploadMemberPhoto(el.dataset.photoInput,el.files?.[0]);
- });
+ document.querySelectorAll("[data-photo-input]").forEach(el=>el.onchange=()=>uploadMemberPhoto(el.dataset.photoInput,el.files?.[0]));
  document.querySelectorAll("[data-delete-photo]").forEach(b=>b.onclick=()=>deleteMemberPhoto(b.dataset.deletePhoto));
  document.querySelectorAll("[data-move-up]").forEach(b=>b.onclick=()=>moveMember(b.dataset.moveUp,-1));
  document.querySelectorAll("[data-move-down]").forEach(b=>b.onclick=()=>moveMember(b.dataset.moveDown,1));
@@ -706,8 +702,7 @@ function renderMembers(){
   if(confirm("Supprimer ce membre ? Les anciennes présences liées à son identifiant seront conservées dans les activités.")){
    const m=members[b.dataset.delMember];
    if(m?.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){}}
-   await remove(ref(db,"members/"+b.dataset.delMember));
-   await loadData();
+   await remove(ref(db,"members/"+b.dataset.delMember));await loadData();
   }
  });
 
@@ -716,25 +711,17 @@ function renderMembers(){
   const name=prompt("Nom complet :",m.name||"");if(name===null)return;
   const partition=prompt("Partition (FLÛTE 1, FLÛTE 2, FLÛTE 3, FLÛTE 4 ou BATTERIE) :",m.partition||"");if(partition===null)return;
   if(!parts.includes(partition.trim()))return alert("Partition non reconnue.");
-  const newPart=partition.trim();
-  const changes={name:name.trim(),partition:newPart};
+  const newPart=partition.trim(),changes={name:name.trim(),partition:newPart};
   if(newPart!==m.partition){const list=sortedMembers(newPart);changes.order=list.length;}
-  await update(ref(db,"members/"+b.dataset.editMember),changes);
-  await loadData();
+  await update(ref(db,"members/"+b.dataset.editMember),changes);await loadData();
  });
 }
 
 function renderActivities(){
  const list=entries(activities).filter(a=>!a.archived).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  $("activitiesList").innerHTML=list.map(a=>`
- <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p>
- <small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" · ")}</small>
- <div class="actions">
-  <button data-open="${a.id}">Ouvrir le registre</button>
-  <button class="secondary" data-edit-activity="${a.id}">Modifier</button>
-  <button class="secondary" data-archive-activity="${a.id}">Archiver</button>
-  <button class="danger" data-del-activity="${a.id}">Supprimer</button>
- </div></div>`).join("")||"<p>Aucune activité active.</p>";
+ <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" · ")}</small>
+ <div class="actions"><button data-open="${a.id}">Ouvrir le registre</button><button class="secondary" data-edit-activity="${a.id}">Modifier</button><button class="secondary" data-archive-activity="${a.id}">Archiver</button><button class="danger" data-del-activity="${a.id}">Supprimer</button></div></div>`).join("")||"<p>Aucune activité active.</p>";
 
  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openRegister(b.dataset.open,false));
  document.querySelectorAll("[data-archive-activity]").forEach(b=>b.onclick=async()=>{
@@ -745,8 +732,7 @@ function renderActivities(){
  });
  document.querySelectorAll("[data-del-activity]").forEach(b=>b.onclick=async()=>{
   if(confirm("Supprimer définitivement cette activité et toutes ses présences ? Cette action est irréversible.")){
-   await remove(ref(db,"rehearsals/"+b.dataset.delActivity));
-   $("attendanceArea").classList.add("hidden");await loadData();
+   await remove(ref(db,"rehearsals/"+b.dataset.delActivity));$("attendanceArea").classList.add("hidden");await loadData();
   }
  });
  document.querySelectorAll("[data-edit-activity]").forEach(b=>b.onclick=async()=>{
@@ -756,56 +742,36 @@ function renderActivities(){
   const dates=prompt("Dates des séances, une date AAAA-MM-JJ par ligne :",(a.sessions||[]).map(s=>s.date).join("\n"));if(dates===null)return;
   const parsed=[...new Set(dates.split(/\n|,/).map(x=>x.trim()).filter(Boolean))];
   if(parsed.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)))return alert("Une date n'est pas au format AAAA-MM-JJ.");
-  const old=a.sessions||[],newSessions=parsed.sort().map(date=>({date}));
-  const attendance={...(a.attendance||{})};
-  old.forEach((s,i)=>{
-   const ni=newSessions.findIndex(ns=>ns.date===s.date);
-   if(ni>=0&&attendance[String(i)]!==undefined)attendance[String(ni)]=attendance[String(i)];
-  });
-  await update(ref(db,"rehearsals/"+b.dataset.editActivity),{name:name.trim(),songs,sessions:newSessions,attendance});
-  await loadData();
+  const old=a.sessions||[],newSessions=parsed.sort().map(date=>({date})),attendance={...(a.attendance||{})};
+  old.forEach((s,i)=>{const ni=newSessions.findIndex(ns=>ns.date===s.date);if(ni>=0&&attendance[String(i)]!==undefined)attendance[String(ni)]=attendance[String(i)];});
+  await update(ref(db,"rehearsals/"+b.dataset.editActivity),{name:name.trim(),songs,sessions:newSessions,attendance});await loadData();
  });
 }
 
 function renderArchives(){
  const archived=entries(activities).filter(a=>a.archived).sort((a,b)=>(b.archivedAt||0)-(a.archivedAt||0));
  const html=archived.length?archived.map(a=>`
- <div class="newsitem"><b>${esc(a.name)}</b>
- <p>${esc(a.songs||"")}</p>
- <small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" · ")}</small>
- <div class="actions"><button data-public-archive-open="${a.id}">Consulter le registre</button></div></div>`).join(""):"<p class='muted'>Aucune activité archivée.</p>";
+ <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" · ")}</small><div class="actions"><button data-public-archive-open="${a.id}">Consulter le registre</button></div></div>`).join(""):"<p class='muted'>Aucune activité archivée.</p>";
  $("publicArchives").innerHTML=html;
 
  $("adminArchives").innerHTML=archived.length?archived.map(a=>`
- <div class="newsitem"><b>${esc(a.name)}</b>
- <p>${esc(a.songs||"")}</p>
- <small>Archivée le : ${a.archivedAt?new Date(a.archivedAt).toLocaleString("fr-FR"):"Date inconnue"}</small>
- <p>${(a.sessions||[]).length} séance(s) enregistrée(s).</p>
- <div class="actions">
-  <button data-admin-archive-open="${a.id}">Voir le registre</button>
-  <button class="secondary" data-restore-archive="${a.id}">Restaurer</button>
-  <button class="danger" data-permanent-delete="${a.id}">Supprimer définitivement</button>
- </div></div>`).join(""):"<p class='muted'>Aucune activité archivée.</p>";
+ <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>Archivée le : ${a.archivedAt?new Date(a.archivedAt).toLocaleString("fr-FR"):"Date inconnue"}</small><p>${(a.sessions||[]).length} séance(s) enregistrée(s).</p>
+ <div class="actions"><button data-admin-archive-open="${a.id}">Voir le registre</button><button class="secondary" data-restore-archive="${a.id}">Restaurer</button><button class="danger" data-permanent-delete="${a.id}">Supprimer définitivement</button></div></div>`).join(""):"<p class='muted'>Aucune activité archivée.</p>";
 
- document.querySelectorAll("[data-public-archive-open]").forEach(b=>b.onclick=()=>{
-  showPublicTab("publicRegisterTab");openRegister(b.dataset.publicArchiveOpen,true);
- });
+ document.querySelectorAll("[data-public-archive-open]").forEach(b=>b.onclick=()=>{showPublicTab("publicRegisterTab");openRegister(b.dataset.publicArchiveOpen,true);});
  document.querySelectorAll("[data-admin-archive-open]").forEach(b=>b.onclick=()=>openRegister(b.dataset.adminArchiveOpen,true));
  document.querySelectorAll("[data-restore-archive]").forEach(b=>b.onclick=async()=>{
   if(confirm("Restaurer cette activité dans les répétitions actives ?")){
-   await update(ref(db,"rehearsals/"+b.dataset.restoreArchive),{archived:false,archivedAt:null});
-   $("attendanceArea").classList.add("hidden");await loadData();
+   await update(ref(db,"rehearsals/"+b.dataset.restoreArchive),{archived:false,archivedAt:null});$("attendanceArea").classList.add("hidden");await loadData();
   }
  });
  document.querySelectorAll("[data-permanent-delete]").forEach(b=>b.onclick=async()=>{
   if(confirm("ATTENTION : supprimer définitivement cette activité et toutes ses présences ? Cette action est irréversible.")){
-   await remove(ref(db,"rehearsals/"+b.dataset.permanentDelete));
-   $("attendanceArea").classList.add("hidden");await loadData();
+   await remove(ref(db,"rehearsals/"+b.dataset.permanentDelete));$("attendanceArea").classList.add("hidden");await loadData();
   }
  });
 }
 
-/* REGISTRE PUBLIC EN LECTURE SEULE OU ADMINISTRATEUR */
 async function openRegister(id,readOnly=false){
  currentActivity=id;
  const a=activities[id];if(!a)return;
@@ -813,7 +779,6 @@ async function openRegister(id,readOnly=false){
  const publicView=readOnly&&!isAdminRoute();
  const area=publicView?$("publicAttendanceArea"):$("attendanceArea");
  const list=sortedMembers();
-
  area.classList.remove("hidden");
  area.innerHTML=`
  <div class="card">
@@ -822,28 +787,15 @@ async function openRegister(id,readOnly=false){
   <p>${esc(a.songs||"")}</p>
   <label>Séance</label>
   <select id="sessionSelect">${(a.sessions||[]).map((s,i)=>`<option value="${i}">${esc(dateText(s.date))}</option>`).join("")}</select>
-  <div class="table-wrap"><table>
-   <thead><tr><th>Partition</th><th>Membre</th><th>Statut</th></tr></thead>
-   <tbody>${list.map(m=>`
-   <tr data-partition="${esc(m.partition)}">
-    <td>${esc(m.partition)}</td><td>${memberNameHTML(m)}</td>
-    <td>${readOnly?'<span data-status-label="'+m.id+'">—</span>':`
-     <select data-presence="${m.id}">
-      <option value="absent">Absent</option><option value="present">Présent</option>
-      <option value="late">En retard</option><option value="justified">Absence justifiée</option>
-     </select>`}</td>
-   </tr>`).join("")||"<tr><td colspan='3'>Aucun membre enregistré.</td></tr>"}</tbody>
+  <div class="table-wrap"><table><thead><tr><th>Partition</th><th>Membre</th><th>Statut</th></tr></thead>
+   <tbody>${list.map(m=>`<tr data-partition="${esc(m.partition)}"><td>${esc(m.partition)}</td><td>${memberNameHTML(m)}</td><td>${readOnly?'<span data-status-label="'+m.id+'">—</span>':`<select data-presence="${m.id}"><option value="absent">Absent</option><option value="present">Présent</option><option value="late">En retard</option><option value="justified">Absence justifiée</option></select>`}</td></tr>`).join("")||"<tr><td colspan='3'>Aucun membre enregistré.</td></tr>"}</tbody>
   </table></div>
-  <div class="actions">
-   ${readOnly?"":'<button id="saveRegister">Enregistrer les présences</button>'}
-   <button class="secondary" id="printRegister">Imprimer</button>
-  </div>
+  <div class="actions">${readOnly?"":'<button id="saveRegister">Enregistrer les présences</button>'}<button class="secondary" id="printRegister">Imprimer</button></div>
   <div id="registerMsg" class="notice hidden"></div>
  </div>`;
 
  async function fill(){
-  const select=$("sessionSelect");
-  if(!select)return;
+  const select=$("sessionSelect");if(!select)return;
   const i=select.value;
   const snap=await get(ref(db,`rehearsals/${id}/attendance/${i}`)),saved=snap.val()||{};
   if(readOnly){
@@ -853,21 +805,16 @@ async function openRegister(id,readOnly=false){
     el.textContent=labels[v]||"Absent";
     el.className=v==="present"?"status-present":v==="late"?"status-late":v==="justified"?"status-justified":"status-absent";
    });
-  }else{
-   document.querySelectorAll("[data-presence]").forEach(el=>el.value=saved[el.dataset.presence]||"absent");
-  }
+  }else{document.querySelectorAll("[data-presence]").forEach(el=>el.value=saved[el.dataset.presence]||"absent");}
  }
  $("sessionSelect").onchange=fill;
  await fill();
-
  if(!readOnly){
   $("saveRegister").onclick=async()=>{
    if(!isAdminUser(currentUser))return alert("Action réservée à l'administrateur.");
-   const data={};
-   document.querySelectorAll("[data-presence]").forEach(el=>data[el.dataset.presence]=el.value);
+   const data={};document.querySelectorAll("[data-presence]").forEach(el=>data[el.dataset.presence]=el.value);
    await set(ref(db,`rehearsals/${id}/attendance/${$("sessionSelect").value}`),data);
-   $("registerMsg").textContent="Présences enregistrées.";
-   $("registerMsg").classList.remove("hidden");
+   $("registerMsg").textContent="Présences enregistrées.";$("registerMsg").classList.remove("hidden");
    await loadData();await fill();
   };
  }
@@ -875,61 +822,31 @@ async function openRegister(id,readOnly=false){
  area.scrollIntoView({behavior:"smooth"});
 }
 
-/* RECHERCHE GÉNÉRALE */
 function runSearch(query,target){
- const q=query.trim().toLocaleLowerCase("fr");
- const box=$(target);
+ const q=query.trim().toLocaleLowerCase("fr"),box=$(target);
  if(!q){box.innerHTML="";return;}
  const results=[];
- entries(members).forEach(m=>{
-  if((m.name||"").toLocaleLowerCase("fr").includes(q)||(m.partition||"").toLocaleLowerCase("fr").includes(q))
-   results.push({type:"member",id:m.id,title:m.name,detail:"Membre · "+m.partition});
- });
- entries(news).forEach(n=>{
-  if(((n.title||"")+" "+(n.body||"")).toLocaleLowerCase("fr").includes(q))
-   results.push({type:"news",id:n.id,title:n.title,detail:"Actualité"});
- });
- entries(activities).forEach(a=>{
-  const text=[a.name,a.songs,...(a.sessions||[]).map(s=>s.date)].join(" ").toLocaleLowerCase("fr");
-  if(text.includes(q))results.push({type:a.archived?"archive":"activity",id:a.id,title:a.name,detail:a.archived?"Activité archivée":"Répétition / activité"});
- });
+ entries(members).forEach(m=>{if((m.name||"").toLocaleLowerCase("fr").includes(q)||(m.partition||"").toLocaleLowerCase("fr").includes(q))results.push({type:"member",id:m.id,title:m.name,detail:"Membre · "+m.partition});});
+ entries(news).forEach(n=>{if(((n.title||"")+" "+(n.body||"")).toLocaleLowerCase("fr").includes(q))results.push({type:"news",id:n.id,title:n.title,detail:"Actualité"});});
+ entries(activities).forEach(a=>{const text=[a.name,a.songs,...(a.sessions||[]).map(s=>s.date)].join(" ").toLocaleLowerCase("fr");if(text.includes(q))results.push({type:a.archived?"archive":"activity",id:a.id,title:a.name,detail:a.archived?"Activité archivée":"Répétition / activité"});});
  if(!results.length){box.innerHTML="<div class='search-results'><div class='search-result'>Aucun résultat trouvé.</div></div>";return;}
- box.innerHTML=`<div class="search-results">${results.slice(0,30).map(r=>`
- <div class="search-result"><b>${esc(r.title)}</b><br><small>${esc(r.detail)}</small><br>
- <button class="secondary" data-search-type="${r.type}" data-search-id="${r.id}">Ouvrir</button></div>`).join("")}</div>`;
+ box.innerHTML=`<div class="search-results">${results.slice(0,30).map(r=>`<div class="search-result"><b>${esc(r.title)}</b><br><small>${esc(r.detail)}</small><br><button class="secondary" data-search-type="${r.type}" data-search-id="${r.id}">Ouvrir</button></div>`).join("")}</div>`;
  box.querySelectorAll("[data-search-type]").forEach(b=>b.onclick=()=>{
   const type=b.dataset.searchType,id=b.dataset.searchId;
-  if(type==="member"){
-   if(isAdminRoute())showAdminTab("membersTab");else showPublicTab("publicMembersTab");
-  }else if(type==="news"){
-   if(isAdminRoute())showAdminTab("newsTab");else showPublicTab("publicNewsTab");
-  }else if(type==="activity"){
-   if(isAdminRoute()){showAdminTab("rehearsalsTab");openRegister(id,false);}
-   else{showPublicTab("publicRegisterTab");openRegister(id,true);}
-  }else if(type==="archive"){
-   if(isAdminRoute()){showAdminTab("archivesTab");openRegister(id,true);}
-   else{showPublicTab("publicRegisterTab");openRegister(id,true);}
-  }
+  if(type==="member"){if(isAdminRoute())showAdminTab("membersTab");else showPublicTab("publicMembersTab");}
+  else if(type==="news"){if(isAdminRoute())showAdminTab("newsTab");else showPublicTab("publicNewsTab");}
+  else if(type==="activity"){if(isAdminRoute()){showAdminTab("rehearsalsTab");openRegister(id,false);}else{showPublicTab("publicRegisterTab");openRegister(id,true);}}
+  else if(type==="archive"){if(isAdminRoute()){showAdminTab("archivesTab");openRegister(id,true);}else{showPublicTab("publicRegisterTab");openRegister(id,true);}}
  });
 }
 $("publicSearch").oninput=e=>runSearch(e.target.value,"publicSearchResults");
 $("adminSearch").oninput=e=>runSearch(e.target.value,"adminSearchResults");
 
-/* CHARGEMENT FIREBASE */
 async function loadData(){
- const [m,a,n]=await Promise.all([
-  get(ref(db,"members")),get(ref(db,"rehearsals")),get(ref(db,"public/news"))
- ]);
+ const [m,a,n]=await Promise.all([get(ref(db,"members")),get(ref(db,"rehearsals")),get(ref(db,"public/news"))]);
  members=m.val()||{};activities=a.val()||{};news=n.val()||{};
- renderPublicNews();
- renderPublicMembers();
- renderPublicRehearsals();
- renderPublicRegisterList();
- renderPublicEvaluation();
- renderArchives();
- if(isAdminUser(currentUser)){
-  renderAdminNews();renderMembers();renderActivities();
- }
+ renderPublicNews();renderPublicMembers();renderPublicRehearsals();renderPublicRegisterList();renderPublicEvaluation();renderArchives();
+ if(isAdminUser(currentUser)){renderAdminNews();renderMembers();renderActivities();}
  setStatus("Informations mises à jour.");
 }
 
@@ -937,16 +854,9 @@ function updateRouteView(){
  const adminRoute=isAdminRoute();
  $("publicArea").classList.toggle("hidden",adminRoute);
  $("privateArea").classList.toggle("hidden",!adminRoute);
- if(!adminRoute){
-  $("loginCard").classList.add("hidden");
-  $("adminArea").classList.add("hidden");
- }else if(!isAdminUser(currentUser)){
-  $("loginCard").classList.remove("hidden");
-  $("adminArea").classList.add("hidden");
- }else{
-  $("loginCard").classList.add("hidden");
-  $("adminArea").classList.remove("hidden");
- }
+ if(!adminRoute){$("loginCard").classList.add("hidden");$("adminArea").classList.add("hidden");}
+ else if(!isAdminUser(currentUser)){$("loginCard").classList.remove("hidden");$("adminArea").classList.add("hidden");}
+ else{$("loginCard").classList.add("hidden");$("adminArea").classList.remove("hidden");}
 }
 window.addEventListener("hashchange",updateRouteView);
 $("backPublic").onclick=()=>{location.hash="";};
@@ -955,120 +865,51 @@ $("loginForm").onsubmit=async e=>{
  e.preventDefault();$("loginError").classList.add("hidden");
  try{
   const credential=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-  if(!isAdminUser(credential.user)){
-   await signOut(auth);
-   throw new Error("Ce compte n'est pas autorisé à administrer ce site.");
-  }
- }catch(err){
-  $("loginError").textContent="Connexion impossible : "+(err.code||err.message);
-  $("loginError").classList.remove("hidden");
- }
+  if(!isAdminUser(credential.user)){await signOut(auth);throw new Error("Ce compte n'est pas autorisé à administrer ce site.");}
+ }catch(err){$("loginError").textContent="Connexion impossible : "+(err.code||err.message);$("loginError").classList.remove("hidden");}
 };
 
 $("logoutBtn").onclick=async()=>{await signOut(auth);location.hash="";};
 $("refreshBtn").onclick=()=>loadData().catch(e=>setStatus("Erreur Firebase : "+e.message,true));
 
-/* APERÇU DES PHOTOS AVANT PUBLICATION */
 $("newsPhotos").onchange=()=>{
- const files=Array.from($("newsPhotos").files||[]);
- const preview=$("newsPhotoPreview");
+ const files=Array.from($("newsPhotos").files||[]),preview=$("newsPhotoPreview");
  preview.innerHTML="";
-
- if(files.length>20){
-  alert("Vous pouvez sélectionner au maximum 20 photos.");
-  $("newsPhotos").value="";
-  return;
- }
-
+ if(files.length>20){alert("Vous pouvez sélectionner au maximum 20 photos.");$("newsPhotos").value="";return;}
  for(const file of files){
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-   alert("Format non autorisé. Utilisez JPG, PNG ou WEBP.");
-   $("newsPhotos").value="";
-   preview.innerHTML="";
-   return;
-  }
-  if(file.size>5*1024*1024){
-   alert("Chaque photo doit faire 5 Mo maximum.");
-   $("newsPhotos").value="";
-   preview.innerHTML="";
-   return;
-  }
-  const img=document.createElement("img");
-  img.alt="Aperçu de la photo";
-  img.src=URL.createObjectURL(file);
-  preview.appendChild(img);
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Format non autorisé. Utilisez JPG, PNG ou WEBP.");$("newsPhotos").value="";preview.innerHTML="";return;}
+  if(file.size>5*1024*1024){alert("Chaque photo doit faire 5 Mo maximum.");$("newsPhotos").value="";preview.innerHTML="";return;}
+  const img=document.createElement("img");img.alt="Aperçu de la photo";img.src=URL.createObjectURL(file);preview.appendChild(img);
  }
 };
 
-/* PUBLICATION D'UNE ACTUALITÉ AVEC PLUSIEURS PHOTOS */
 $("newsForm").onsubmit=async e=>{
- e.preventDefault();
- if(!isAdminUser(currentUser))return;
-
- const title=$("newsTitle").value.trim();
- const body=$("newsBody").value.trim();
- const files=Array.from($("newsPhotos").files||[]);
- const button=$("publishNewsBtn");
-
+ e.preventDefault();if(!isAdminUser(currentUser))return;
+ const title=$("newsTitle").value.trim(),body=$("newsBody").value.trim(),files=Array.from($("newsPhotos").files||[]),button=$("publishNewsBtn");
  if(!title||!body)return;
  if(files.length>20)return alert("Maximum 20 photos.");
-
  for(const file of files){
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-   alert("Format de photo non autorisé.");
-   return;
-  }
-  if(file.size>5*1024*1024){
-   alert("Une photo dépasse 5 Mo.");
-   return;
-  }
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("Format de photo non autorisé.");
+  if(file.size>5*1024*1024)return alert("Une photo dépasse 5 Mo.");
  }
-
  button.disabled=true;
-
  try{
   const images=[];
-
-  for(let i=0;i<files.length;i++){
-   setStatus("Envoi de la photo "+(i+1)+" sur "+files.length+"…");
-   images.push(await uploadNewsPhoto(files[i]));
-  }
-
+  for(let i=0;i<files.length;i++){setStatus("Envoi de la photo "+(i+1)+" sur "+files.length+"…");images.push(await uploadNewsPhoto(files[i]));}
   setStatus("Enregistrement de l'actualité…");
-
-  const publication={
-   title,
-   body,
-   createdAt:Date.now()
-  };
-
+  const publication={title,body,createdAt:Date.now()};
   if(images.length)publication.images=images;
-
   await set(push(ref(db,"public/news")),publication);
-
-  e.target.reset();
-  $("newsPhotoPreview").innerHTML="";
-  await loadData();
-  setStatus("Actualité publiée avec succès.");
-
- }catch(error){
-  console.error(error);
-  alert("La publication a échoué : "+error.message);
-  setStatus("Échec de la publication.",true);
- }finally{
-  button.disabled=false;
- }
+  e.target.reset();$("newsPhotoPreview").innerHTML="";
+  await loadData();setStatus("Actualité publiée avec succès.");
+ }catch(error){console.error(error);alert("La publication a échoué : "+error.message);setStatus("Échec de la publication.",true);}
+ finally{button.disabled=false;}
 };
 
 $("memberForm").onsubmit=async e=>{
  e.preventDefault();if(!isAdminUser(currentUser))return;
  const name=$("memberName").value.trim(),partition=$("memberPart").value;
- if(name){
-  const list=sortedMembers(partition);
-  const id=push(ref(db,"members")).key;
-  await set(ref(db,"members/"+id),{name,partition,createdAt:Date.now(),order:list.length});
-  e.target.reset();await loadData();
- }
+ if(name){const list=sortedMembers(partition),id=push(ref(db,"members")).key;await set(ref(db,"members/"+id),{name,partition,createdAt:Date.now(),order:list.length});e.target.reset();await loadData();}
 };
 
 $("activityForm").onsubmit=async e=>{
@@ -1092,12 +933,9 @@ onAuthStateChanged(auth,async user=>{
  currentUser=user;
  if(user&&!isAdminUser(user)){await signOut(auth);currentUser=null;}
  updateRouteView();
- try{await loadData();}
- catch(e){setStatus("Erreur Firebase : "+e.message,true);}
+ try{await loadData();}catch(e){setStatus("Erreur Firebase : "+e.message,true);}
  if(isAdminRoute()&&isAdminUser(currentUser)){
-  $("loginCard").classList.add("hidden");
-  $("adminArea").classList.remove("hidden");
-  showAdminTab("newsTab");
+  $("loginCard").classList.add("hidden");$("adminArea").classList.remove("hidden");showAdminTab("newsTab");
  }
 });
 
