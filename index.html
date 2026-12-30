@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -23,6 +24,7 @@ label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8d0;border-radius:8px;background:white;font:inherit}
 textarea{min-height:78px}
 button{border:0;border-radius:9px;background:var(--g2);color:white;padding:10px 13px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
 button.secondary{background:#e5ece7;color:var(--g)}
 button.danger{background:#a52a22}
 nav,.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
@@ -55,10 +57,63 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 .status-late{color:#9a6b13;font-weight:bold}
 .status-absent{color:#a52a22;font-weight:bold}
 .status-justified{color:#526c8b;font-weight:bold}
+
+/* GALERIE DES PHOTOS DES ACTUALITÉS */
+.member-photo,.news-photo{cursor:zoom-in}
+.news-gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+ gap:8px;
+ margin:12px 0
+}
+.news-photo{
+ width:100%;
+ height:150px;
+ object-fit:cover;
+ border-radius:9px;
+ border:1px solid var(--line)
+}
+.news-preview{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.news-preview img{
+ width:90px;
+ height:90px;
+ object-fit:cover;
+ border-radius:8px;
+ border:1px solid var(--line)
+}
+
+/* VISUALISEUR DES PHOTOS */
+#imageViewer{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.94);
+ z-index:1000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:15px
+}
+#imageViewer.hidden{display:none}
+#imageViewer img{
+ max-width:100%;
+ max-height:85vh;
+ object-fit:contain
+}
+#imageViewer button{
+ position:absolute;
+ top:15px;
+ right:15px;
+ background:#fff;
+ color:#123d30;
+ font-size:20px
+}
+
 @media(max-width:600px){
  .row{grid-template-columns:1fr}
  header h1{font-size:18px}
  .member-photo,.member-initials{width:32px;height:32px}
+ .news-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .news-photo{height:125px}
 }
 @media print{
  @page{margin:17mm 13mm}
@@ -196,9 +251,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
   <section class="card admin-tab" id="newsTab">
    <h2>Publier une actualité</h2>
    <form id="newsForm">
-    <label>Titre</label><input id="newsTitle" maxlength="120" required>
-    <label>Message</label><textarea id="newsBody" required></textarea>
-    <div class="actions"><button>Publier</button></div>
+    <label>Titre</label>
+    <input id="newsTitle" maxlength="120" required>
+    <label>Message</label>
+    <textarea id="newsBody" required></textarea>
+
+    <label>Photos de l'actualité (plusieurs possibles)</label>
+    <input id="newsPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <div id="newsPhotoPreview" class="news-preview"></div>
+    <small>JPG, PNG ou WEBP · 5 Mo maximum par photo · 20 photos maximum.</small>
+
+    <div class="actions">
+     <button id="publishNewsBtn" type="submit">Publier</button>
+    </div>
    </form>
    <h3>Actualités publiées</h3><div id="adminNews"></div>
   </section>
@@ -263,11 +328,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <footer>FLUKI GROUPE CENTRAL DE LIKASI · Héritage du Saint-Esprit</footer>
 <div id="printZone"></div>
 
+<!-- VISUALISEUR DES PHOTOS -->
+<div id="imageViewer" class="hidden">
+ <button type="button" id="closeImageViewer">✕ Fermer</button>
+ <img id="viewerImage" src="" alt="Photo agrandie">
+</div>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import{getDatabase,ref,get,set,push,remove,update}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-import{getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
+import{getStorage,ref as storageRef,deleteObject}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyATPjjTgUOc_ZPDYAeyjKMfvC6z8a3D9Wc",
@@ -281,7 +352,7 @@ const firebaseConfig={
 
 const ADMIN="dtjonathan790@gmail.com";
 
-/* CONFIGURATION CLOUDINARY POUR LES PHOTOS DES MEMBRES */
+/* CONFIGURATION CLOUDINARY */
 const CLOUDINARY_CLOUD_NAME="xshnzzhr";
 const CLOUDINARY_UPLOAD_PRESET="fluki_membres";
 const CLOUDINARY_UPLOAD_URL=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
@@ -311,6 +382,50 @@ function photoHTML(m){
   : `<span class="member-initials">${esc(initials(m.name))}</span>`;
 }
 function memberNameHTML(m){return `${photoHTML(m)}${esc(m.name)}`;}
+
+/* AGRANDISSEMENT DES PHOTOS */
+function openImageViewer(url){
+ if(!url)return;
+ $("viewerImage").src=url;
+ $("imageViewer").classList.remove("hidden");
+}
+function closeImageViewer(){
+ $("imageViewer").classList.add("hidden");
+ $("viewerImage").src="";
+}
+$("closeImageViewer").onclick=closeImageViewer;
+$("imageViewer").onclick=e=>{
+ if(e.target===$("imageViewer"))closeImageViewer();
+};
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeImageViewer();
+});
+document.addEventListener("click",e=>{
+ const img=e.target.closest("img.member-photo,img.news-photo");
+ if(img)openImageViewer(img.dataset.fullImage||img.src);
+});
+
+/* AFFICHAGE DES PHOTOS D'ACTUALITÉS */
+function newsImagesHTML(images){
+ if(!Array.isArray(images)||!images.length)return "";
+ return `<div class="news-gallery">${images.map(img=>{
+  if(!img||!img.url||!/^https:\/\/res\.cloudinary\.com\//.test(img.url))return "";
+  return `<img class="news-photo" src="${esc(img.url)}" data-full-image="${esc(img.url)}" alt="Photo de l'actualité" loading="lazy">`;
+ }).join("")}</div>`;
+}
+
+/* ENVOI DES PHOTOS D'ACTUALITÉS */
+async function uploadNewsPhoto(file){
+ const formData=new FormData();
+ formData.append("file",file);
+ formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+ const response=await fetch(CLOUDINARY_UPLOAD_URL,{method:"POST",body:formData});
+ const result=await response.json();
+ if(!response.ok||!result.secure_url||!result.public_id){
+  throw new Error(result.error?.message||"Échec de l'envoi d'une photo.");
+ }
+ return {url:result.secure_url,publicId:result.public_id};
+}
 
 function sortedMembers(partition=null){
  let list=entries(members);
@@ -387,7 +502,14 @@ function calculate(){
 
 function renderPublicNews(){
  const list=entries(news).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- $("publicNews").innerHTML=list.length?list.map(n=>`<article class="newsitem"><h3>${esc(n.title)}</h3><p>${esc(n.body).replace(/\n/g,"<br>")}</p><small>${new Date(n.createdAt||Date.now()).toLocaleString("fr-FR")}</small></article>`).join(""):"<p class='muted'>Aucune actualité publiée pour le moment.</p>";
+ $("publicNews").innerHTML=list.length?list.map(n=>`
+  <article class="newsitem">
+   <h3>${esc(n.title)}</h3>
+   <p>${esc(n.body).replace(/\n/g,"<br>")}</p>
+   ${newsImagesHTML(n.images)}
+   <small>${new Date(n.createdAt||Date.now()).toLocaleString("fr-FR")}</small>
+  </article>
+ `).join(""):"<p class='muted'>Aucune actualité publiée pour le moment.</p>";
 }
 
 function renderPublicMembers(){
@@ -455,17 +577,30 @@ function renderPublicEvaluation(){
 
 function renderAdminNews(){
  $("adminNews").innerHTML=entries(news).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(n=>`
- <div class="newsitem"><b>${esc(n.title)}</b><p>${esc(n.body)}</p>
- <div class="actions"><button class="secondary" data-edit-news="${n.id}">Modifier</button><button class="danger" data-del-news="${n.id}">Supprimer</button></div></div>`).join("")||"<p>Aucune actualité.</p>";
+ <div class="newsitem">
+  <b>${esc(n.title)}</b>
+  <p>${esc(n.body)}</p>
+  ${newsImagesHTML(n.images)}
+  <div class="actions">
+   <button class="secondary" data-edit-news="${n.id}">Modifier</button>
+   <button class="danger" data-del-news="${n.id}">Supprimer</button>
+  </div>
+ </div>`).join("")||"<p>Aucune actualité.</p>";
 
  document.querySelectorAll("[data-del-news]").forEach(b=>b.onclick=async()=>{
-  if(confirm("Supprimer cette actualité ?")){await remove(ref(db,"public/news/"+b.dataset.delNews));await loadData();}
+  if(confirm("Supprimer cette actualité ?")){
+   await remove(ref(db,"public/news/"+b.dataset.delNews));
+   await loadData();
+  }
  });
  document.querySelectorAll("[data-edit-news]").forEach(b=>b.onclick=async()=>{
   const n=news[b.dataset.editNews];if(!n)return;
   const title=prompt("Modifier le titre :",n.title||"");if(title===null)return;
   const body=prompt("Modifier le message :",n.body||"");if(body===null)return;
-  await update(ref(db,"public/news/"+b.dataset.editNews),{title:title.trim(),body:body.trim(),updatedAt:Date.now()});await loadData();
+  await update(ref(db,"public/news/"+b.dataset.editNews),{
+   title:title.trim(),body:body.trim(),updatedAt:Date.now()
+  });
+  await loadData();
  });
 }
 
@@ -485,59 +620,34 @@ async function moveMember(id,direction){
 async function uploadMemberPhoto(id,file){
  if(!isAdminUser(currentUser))return alert("Action réservée à l'administrateur.");
  if(!file)return;
-
  const allowedTypes=["image/jpeg","image/png","image/webp"];
- if(!allowedTypes.includes(file.type)){
-  return alert("Choisissez une photo au format JPG, PNG ou WEBP.");
- }
- if(file.size>5*1024*1024){
-  return alert("La photo ne doit pas dépasser 5 Mo.");
- }
-
+ if(!allowedTypes.includes(file.type))return alert("Choisissez une photo au format JPG, PNG ou WEBP.");
+ if(file.size>5*1024*1024)return alert("La photo ne doit pas dépasser 5 Mo.");
  const old=members[id];
  if(!old)return alert("Membre introuvable.");
 
  try{
   setStatus("Envoi de la photo vers Cloudinary…");
-
   const formData=new FormData();
   formData.append("file",file);
   formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-
-  const response=await fetch(CLOUDINARY_UPLOAD_URL,{
-   method:"POST",
-   body:formData
-  });
-
+  const response=await fetch(CLOUDINARY_UPLOAD_URL,{method:"POST",body:formData});
   const result=await response.json();
+  if(!response.ok)throw new Error(result.error?.message||"Erreur pendant l'envoi vers Cloudinary.");
+  if(!result.secure_url||!result.public_id)throw new Error("Cloudinary n'a pas retourné les informations de la photo.");
 
-  if(!response.ok){
-   throw new Error(result.error?.message||"Erreur pendant l'envoi vers Cloudinary.");
-  }
-
-  if(!result.secure_url||!result.public_id){
-   throw new Error("Cloudinary n'a pas retourné les informations de la photo.");
-  }
-
-  /* Enregistrement de l'adresse Cloudinary dans Firebase */
   await update(ref(db,"members/"+id),{
    photoURL:result.secure_url,
    photoPublicId:result.public_id,
    photoPath:null
   });
 
-  /* Compatibilité : suppression de l'ancienne photo Firebase Storage */
   if(old.photoPath){
-   try{
-    await deleteObject(storageRef(storage,old.photoPath));
-   }catch(e){
-    console.warn("Ancienne photo Firebase non supprimée :",e);
-   }
+   try{await deleteObject(storageRef(storage,old.photoPath));}
+   catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}
   }
-
   await loadData();
   setStatus("Photo du membre mise à jour avec succès.");
-
  }catch(e){
   console.error("Erreur Cloudinary :",e);
   setStatus("Échec de l'envoi de la photo.",true);
@@ -545,33 +655,19 @@ async function uploadMemberPhoto(id,file){
  }
 }
 
-/* RETRAIT DE LA PHOTO DU PROFIL */
 async function deleteMemberPhoto(id){
  if(!isAdminUser(currentUser)||!confirm("Supprimer la photo de ce membre ?"))return;
-
- const m=members[id];
- if(!m)return;
-
+ const m=members[id];if(!m)return;
  try{
-  /* Suppression de l'ancienne photo Firebase Storage si elle existe */
   if(m.photoPath){
-   try{
-    await deleteObject(storageRef(storage,m.photoPath));
-   }catch(e){
-    console.warn("Ancienne photo Firebase non supprimée :",e);
-   }
+   try{await deleteObject(storageRef(storage,m.photoPath));}
+   catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}
   }
-
-  /* Retrait des informations photo dans Firebase */
   await update(ref(db,"members/"+id),{
-   photoURL:null,
-   photoPath:null,
-   photoPublicId:null
+   photoURL:null,photoPath:null,photoPublicId:null
   });
-
   await loadData();
   setStatus("Photo retirée du profil.");
-
  }catch(e){
   console.error(e);
   alert("Erreur : "+e.message);
@@ -609,12 +705,7 @@ function renderMembers(){
  document.querySelectorAll("[data-del-member]").forEach(b=>b.onclick=async()=>{
   if(confirm("Supprimer ce membre ? Les anciennes présences liées à son identifiant seront conservées dans les activités.")){
    const m=members[b.dataset.delMember];
-
-   /* Compatibilité avec les anciennes photos Firebase Storage */
-   if(m?.photoPath){
-    try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){}
-   }
-
+   if(m?.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){}}
    await remove(ref(db,"members/"+b.dataset.delMember));
    await loadData();
   }
@@ -628,7 +719,8 @@ function renderMembers(){
   const newPart=partition.trim();
   const changes={name:name.trim(),partition:newPart};
   if(newPart!==m.partition){const list=sortedMembers(newPart);changes.order=list.length;}
-  await update(ref(db,"members/"+b.dataset.editMember),changes);await loadData();
+  await update(ref(db,"members/"+b.dataset.editMember),changes);
+  await loadData();
  });
 }
 
@@ -718,7 +810,6 @@ async function openRegister(id,readOnly=false){
  currentActivity=id;
  const a=activities[id];if(!a)return;
  if(!readOnly&&!isAdminUser(currentUser))return;
-
  const publicView=readOnly&&!isAdminRoute();
  const area=publicView?$("publicAttendanceArea"):$("attendanceArea");
  const list=sortedMembers();
@@ -877,11 +968,96 @@ $("loginForm").onsubmit=async e=>{
 $("logoutBtn").onclick=async()=>{await signOut(auth);location.hash="";};
 $("refreshBtn").onclick=()=>loadData().catch(e=>setStatus("Erreur Firebase : "+e.message,true));
 
+/* APERÇU DES PHOTOS AVANT PUBLICATION */
+$("newsPhotos").onchange=()=>{
+ const files=Array.from($("newsPhotos").files||[]);
+ const preview=$("newsPhotoPreview");
+ preview.innerHTML="";
+
+ if(files.length>20){
+  alert("Vous pouvez sélectionner au maximum 20 photos.");
+  $("newsPhotos").value="";
+  return;
+ }
+
+ for(const file of files){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+   alert("Format non autorisé. Utilisez JPG, PNG ou WEBP.");
+   $("newsPhotos").value="";
+   preview.innerHTML="";
+   return;
+  }
+  if(file.size>5*1024*1024){
+   alert("Chaque photo doit faire 5 Mo maximum.");
+   $("newsPhotos").value="";
+   preview.innerHTML="";
+   return;
+  }
+  const img=document.createElement("img");
+  img.alt="Aperçu de la photo";
+  img.src=URL.createObjectURL(file);
+  preview.appendChild(img);
+ }
+};
+
+/* PUBLICATION D'UNE ACTUALITÉ AVEC PLUSIEURS PHOTOS */
 $("newsForm").onsubmit=async e=>{
- e.preventDefault();if(!isAdminUser(currentUser))return;
- const title=$("newsTitle").value.trim(),body=$("newsBody").value.trim();
- await set(push(ref(db,"public/news")),{title,body,createdAt:Date.now()});
- e.target.reset();await loadData();
+ e.preventDefault();
+ if(!isAdminUser(currentUser))return;
+
+ const title=$("newsTitle").value.trim();
+ const body=$("newsBody").value.trim();
+ const files=Array.from($("newsPhotos").files||[]);
+ const button=$("publishNewsBtn");
+
+ if(!title||!body)return;
+ if(files.length>20)return alert("Maximum 20 photos.");
+
+ for(const file of files){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+   alert("Format de photo non autorisé.");
+   return;
+  }
+  if(file.size>5*1024*1024){
+   alert("Une photo dépasse 5 Mo.");
+   return;
+  }
+ }
+
+ button.disabled=true;
+
+ try{
+  const images=[];
+
+  for(let i=0;i<files.length;i++){
+   setStatus("Envoi de la photo "+(i+1)+" sur "+files.length+"…");
+   images.push(await uploadNewsPhoto(files[i]));
+  }
+
+  setStatus("Enregistrement de l'actualité…");
+
+  const publication={
+   title,
+   body,
+   createdAt:Date.now()
+  };
+
+  if(images.length)publication.images=images;
+
+  await set(push(ref(db,"public/news")),publication);
+
+  e.target.reset();
+  $("newsPhotoPreview").innerHTML="";
+  await loadData();
+  setStatus("Actualité publiée avec succès.");
+
+ }catch(error){
+  console.error(error);
+  alert("La publication a échoué : "+error.message);
+  setStatus("Échec de la publication.",true);
+ }finally{
+  button.disabled=false;
+ }
 };
 
 $("memberForm").onsubmit=async e=>{
