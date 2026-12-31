@@ -1,4 +1,3 @@
-
 {
   "name": "fluki-groupe-central-likasi",
   "version": "1.0.0",
@@ -9,7 +8,9 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/push-notifications": "^7.4.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
