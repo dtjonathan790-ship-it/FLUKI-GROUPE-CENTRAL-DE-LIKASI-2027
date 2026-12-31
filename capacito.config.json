@@ -1,0 +1,8 @@
+{
+  "appId": "com.fluki.groupecentral",
+  "appName": "FLUKI GROUPE CENTRAL",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
