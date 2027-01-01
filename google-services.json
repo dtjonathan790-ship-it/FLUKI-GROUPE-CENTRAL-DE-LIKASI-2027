@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "739607488171",
+    "firebase_url": "https://fluki-gc-likasi-dfffb-default-rtdb.firebaseio.com",
+    "project_id": "fluki-gc-likasi-dfffb",
+    "storage_bucket": "fluki-gc-likasi-dfffb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:739607488171:android:4bd68412c507abc1f079ee",
+        "android_client_info": {
+          "package_name": "com.fluki.groupecentral"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfbk8eVJCXIb8so2yBQC-2uEMPiZVWaac"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
