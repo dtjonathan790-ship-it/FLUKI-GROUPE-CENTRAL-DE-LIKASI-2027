@@ -57,14 +57,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 .status-absent{color:#a52a22;font-weight:bold}
 .status-justified{color:#526c8b;font-weight:bold}
 
-/* GALERIE DES PHOTOS DES ACTUALIT��S */
+/* GALERIE DES PHOTOS DES ACTUALITÉS */
 .member-photo,.news-photo{cursor:zoom-in}
 .news-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}
 .news-photo{width:100%;height:150px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
 .news-preview{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .news-preview img{width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 
-/* COMMENTAIRES DES ACTUALIT��S */
+/* COMMENTAIRES DES ACTUALITÉS */
 .comment-section{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .comment-item{background:#f3f6f4;border-radius:9px;padding:10px;margin:8px 0}
 .comment-item p{margin:6px 0;overflow-wrap:anywhere}
@@ -113,39 +113,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <body>
 <header>
  <h1>FLUKI GROUPE CENTRAL DE LIKASI</h1>
- <small>H��RITAGE DU SAINT-ESPRIT �� 2027</small>
+ <small>HÉRITAGE DU SAINT-ESPRIT • 2027</small>
 </header>
 
 <main>
-<div id="status" class="notice">Chargement des informations���</div>
+<div id="status" class="notice">Chargement des informations…</div>
 
 <section id="publicArea">
  <section class="card">
   <h2>Bienvenue au Groupe Central de Likasi</h2>
-  <p class="muted">Actualit��s, membres, r��p��titions, registres, ��valuations et productions du FLUKI Groupe Central.</p>
+  <p class="muted">Actualités, membres, répétitions, registres, évaluations et productions du FLUKI Groupe Central.</p>
   <div class="notice" id="pushNotice">
    <b>Notifications du Groupe Central</b>
    <p class="muted">Activez les notifications pour être averti des nouvelles actualités, même lorsque la page n'est pas ouverte.</p>
    <button type="button" id="enableNotificationsBtn">Activer les notifications</button>
    <span id="pushStatus" class="muted" role="status" aria-live="polite"></span>
   </div>
-  <label>Recherche g��n��rale</label>
-  <input id="publicSearch" placeholder="Rechercher un membre, une actualit��, une r��p��tition���">
+  <label>Recherche générale</label>
+  <input id="publicSearch" placeholder="Rechercher un membre, une actualité, une répétition…">
   <div id="publicSearchResults"></div>
  </section>
 
  <nav class="module-nav no-print" id="publicNav">
-  <button class="active" data-public-tab="publicNewsTab">Actualit��s</button>
+  <button class="active" data-public-tab="publicNewsTab">Actualités</button>
   <button data-public-tab="publicMembersTab">Membres</button>
-  <button data-public-tab="publicRehearsalsTab">R��p��titions</button>
+  <button data-public-tab="publicRehearsalsTab">Répétitions</button>
   <button data-public-tab="publicRegisterTab">Registres</button>
-  <button data-public-tab="publicEvaluationTab">��valuation</button>
+  <button data-public-tab="publicEvaluationTab">évaluation</button>
   <button data-public-tab="publicProductionTab">Productions</button>
   <button data-public-tab="publicArchiveTab">Archives</button>
  </nav>
 
  <section class="card public-tab" id="publicNewsTab">
-  <h2>Actualit��s</h2><div id="publicNews">Chargement���</div>
+  <h2>Actualités</h2><div id="publicNews">Chargement…</div>
  </section>
 
  <section class="card public-tab hidden" id="publicMembersTab">
@@ -154,36 +154,36 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
  </section>
 
  <section class="card public-tab hidden" id="publicRehearsalsTab">
-  <h2>R��p��titions et s��ances</h2>
-  <p class="muted">Consultez les activit��s et les dates pr��vues.</p>
+  <h2>Répétitions et séances</h2>
+  <p class="muted">Consultez les activités et les dates prévues.</p>
   <div id="publicRehearsals"></div>
-  <div class="actions no-print"><button class="secondary" onclick="printSection('publicRehearsals','PROGRAMMES DE R��P��TITIONS')">Imprimer</button></div>
+  <div class="actions no-print"><button class="secondary" onclick="printSection('publicRehearsals','PROGRAMMES DE RÉPÉTITIONS')">Imprimer</button></div>
  </section>
 
  <section class="card public-tab hidden" id="publicRegisterTab">
-  <h2>Registres de pr��sence</h2>
-  <p class="muted">Tous les membres peuvent consulter les pr��sences et absences de toutes les partitions. La consultation est uniquement en lecture seule.</p>
+  <h2>Registres de présence</h2>
+  <p class="muted">Tous les membres peuvent consulter les présences et absences de toutes les partitions. La consultation est uniquement en lecture seule.</p>
   <div id="publicRegisterList"></div>
   <div id="publicAttendanceArea"></div>
  </section>
 
  <section class="card public-tab hidden" id="publicEvaluationTab">
-  <h2>��valuation g��n��rale cumulative</h2>
-  <p class="muted">Pr��sent, en retard et absence justifi��e comptent comme participation. Seuil d'admissibilit�� : 75 %.</p>
+  <h2>évaluation générale cumulative</h2>
+  <p class="muted">Présent, en retard et absence justifiée comptent comme participation. Seuil d'admissibilité : 75 %.</p>
   <div id="publicEvaluation"></div>
-  <div class="actions no-print"><button class="secondary" onclick="printSection('publicEvaluation','��VALUATION G��N��RALE CUMULATIVE')">Imprimer / PDF</button></div>
+  <div class="actions no-print"><button class="secondary" onclick="printSection('publicEvaluation','ÉVALUATION GÉNÉRALE CUMULATIVE')">Imprimer / PDF</button></div>
  </section>
 
  <section class="card public-tab hidden" id="publicProductionTab">
   <h2>Membres admissibles aux productions</h2>
-  <p class="muted">Seuil d'admissibilit�� : 75 % de participation cumul��e.</p>
+  <p class="muted">Seuil d'admissibilité : 75 % de participation cumulée.</p>
   <div id="publicProduction"></div>
   <div class="actions no-print"><button class="secondary" onclick="printSection('publicProduction','MEMBRES ADMISSIBLES AUX PRODUCTIONS')">Imprimer / PDF</button></div>
  </section>
 
  <section class="card public-tab hidden" id="publicArchiveTab">
   <h2>Archives du Groupe Central</h2>
-  <p class="muted">Consultation des anciennes activit��s et de leurs registres.</p>
+  <p class="muted">Consultation des anciennes activités et de leurs registres.</p>
   <div id="publicArchives"></div>
  </section>
 </section>
@@ -191,13 +191,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <section id="privateArea" class="hidden">
  <section class="card" id="loginCard">
   <h2>Connexion</h2>
-  <p class="muted">Acc��s r��serv�� �� l'administrateur autoris��.</p>
+  <p class="muted">Accès réservé à l'administrateur autorisé.</p>
   <form id="loginForm">
    <label>E-mail</label><input id="email" type="email" autocomplete="username" required>
    <label>Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
    <div class="actions">
     <button type="submit">Se connecter</button>
-    <button type="button" class="secondary" id="backPublic">Retour �� la page publique</button>
+    <button type="button" class="secondary" id="backPublic">Retour à la page publique</button>
    </div>
   </form>
   <div id="loginError" class="notice error hidden"></div>
@@ -205,39 +205,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 
  <section id="adminArea" class="hidden">
   <div class="card" id="adminBar">
-   <b>Administration priv��e</b> <span class="pill">Connect��</span>
+   <b>Administration privée</b> <span class="pill">Connecté</span>
    <div class="actions">
     <button class="secondary" id="refreshBtn">Actualiser</button>
-    <button class="danger" id="logoutBtn">D��connexion</button>
+    <button class="danger" id="logoutBtn">Déconnexion</button>
    </div>
-   <label>Recherche g��n��rale</label>
-   <input id="adminSearch" placeholder="Rechercher dans les membres, actualit��s, activit��s���">
+   <label>Recherche générale</label>
+   <input id="adminSearch" placeholder="Rechercher dans les membres, actualités, activités…">
    <div id="adminSearchResults"></div>
   </div>
 
   <nav class="module-nav no-print" id="adminNav">
-   <button class="active" data-admin-tab="newsTab">Actualit��s</button>
+   <button class="active" data-admin-tab="newsTab">Actualités</button>
    <button data-admin-tab="membersTab">Membres</button>
-   <button data-admin-tab="rehearsalsTab">R��p��titions</button>
-   <button data-admin-tab="evaluationTab">��valuation</button>
+   <button data-admin-tab="rehearsalsTab">Répétitions</button>
+   <button data-admin-tab="evaluationTab">évaluation</button>
    <button data-admin-tab="productionTab">Productions</button>
    <button data-admin-tab="archivesTab">Archives</button>
   </nav>
 
   <section class="card admin-tab" id="newsTab">
-   <h2>Publier une actualit��</h2>
+   <h2>Publier une actualité</h2>
    <form id="newsForm">
     <label>Titre</label>
     <input id="newsTitle" maxlength="120" required>
     <label>Message</label>
     <textarea id="newsBody" required></textarea>
-    <label>Photos de l'actualit�� (plusieurs possibles)</label>
+    <label>Photos de l'actualité (plusieurs possibles)</label>
     <input id="newsPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
     <div id="newsPhotoPreview" class="news-preview"></div>
-    <small>JPG, PNG ou WEBP �� 5 Mo maximum par photo �� 20 photos maximum.</small>
+    <small>JPG, PNG ou WEBP — 5 Mo maximum par photo — 20 photos maximum.</small>
     <div class="actions"><button id="publishNewsBtn" type="submit">Publier</button></div>
    </form>
-   <h3>Actualit��s publi��es</h3><div id="adminNews"></div>
+   <h3>Actualités publiées</h3><div id="adminNews"></div>
   </section>
 
   <section class="card admin-tab hidden" id="membersTab">
@@ -247,7 +247,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
      <div><label>Nom complet</label><input id="memberName" required></div>
      <div><label>Partition</label>
       <select id="memberPart">
-       <option>FL��TE 1</option><option>FL��TE 2</option><option>FL��TE 3</option><option>FL��TE 4</option><option>BATTERIE</option>
+       <option>FLÛTE 1</option><option>FLÛTE 2</option><option>FLÛTE 3</option><option>FLÛTE 4</option><option>BATTERIE</option>
       </select>
      </div>
     </div>
@@ -258,50 +258,50 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
   </section>
 
   <section class="card admin-tab hidden" id="rehearsalsTab">
-   <h2>Cr��er une activit�� de r��p��tition</h2>
+   <h2>Créer une activité de répétition</h2>
    <form id="activityForm">
-    <label>Nom de l���activit��</label><input id="activityName" required placeholder="Ex. Pr��paration du culte">
-    <label>Chansons / morceaux �� r��p��ter</label><textarea id="activitySongs"></textarea>
-    <label>Dates des s��ances (une date par ligne)</label>
+    <label>Nom de l…activité</label><input id="activityName" required placeholder="Ex. Préparation du culte">
+    <label>Chansons / morceaux à répéter</label><textarea id="activitySongs"></textarea>
+    <label>Dates des séances (une date par ligne)</label>
     <textarea id="activityDates" required placeholder="2027-01-05&#10;2027-01-07&#10;2027-01-09"></textarea>
-    <small>Format : AAAA-MM-JJ. L'��valuation de l'activit�� se fait apr��s toutes ses s��ances.</small>
-    <div class="actions"><button>Cr��er l'activit�� et son registre</button></div>
+    <small>Format : AAAA-MM-JJ. L'évaluation de l'activité se fait après toutes ses séances.</small>
+    <div class="actions"><button>Créer l'activité et son registre</button></div>
    </form>
-   <h3>Activit��s enregistr��es</h3><div id="activitiesList"></div>
+   <h3>Activités enregistrées</h3><div id="activitiesList"></div>
    <div id="attendanceArea" class="hidden"></div>
   </section>
 
   <section class="card admin-tab hidden" id="evaluationTab">
-   <h2>��valuation g��n��rale cumulative</h2>
-   <p class="muted">Toutes les s��ances de toutes les activit��s sont cumul��es, y compris celles qui sont archiv��es.</p>
+   <h2>évaluation générale cumulative</h2>
+   <p class="muted">Toutes les séances de toutes les activités sont cumulées, y compris celles qui sont archivées.</p>
    <div class="actions">
-    <button id="calculateBtn">Calculer l'��valuation</button>
-    <button class="secondary" onclick="printSection('evaluationResults','��VALUATION G��N��RALE CUMULATIVE')">Imprimer / PDF</button>
+    <button id="calculateBtn">Calculer l'évaluation</button>
+    <button class="secondary" onclick="printSection('evaluationResults','ÉVALUATION GÉNÉRALE CUMULATIVE')">Imprimer / PDF</button>
    </div>
    <div id="evaluationResults"></div>
   </section>
 
   <section class="card admin-tab hidden" id="productionTab">
    <h2>Membres admissibles aux productions</h2>
-   <p class="muted">Seuil d'admissibilit�� : 75 % de participation cumul��e.</p>
-   <div id="productionResults">Calculez d'abord l'��valuation g��n��rale.</div>
+   <p class="muted">Seuil d'admissibilité : 75 % de participation cumulée.</p>
+   <div id="productionResults">Calculez d'abord l'évaluation générale.</div>
    <div class="actions"><button class="secondary" onclick="printSection('productionResults','MEMBRES ADMISSIBLES AUX PRODUCTIONS')">Imprimer / PDF</button></div>
   </section>
 
   <section class="card admin-tab hidden" id="archivesTab">
    <h2>Gestion des archives</h2>
-   <p class="muted">Les activit��s archiv��es conservent leurs dates et toutes leurs pr��sences. Vous pouvez les restaurer ou les supprimer d��finitivement.</p>
+   <p class="muted">Les activités archivées conservent leurs dates et toutes leurs présences. Vous pouvez les restaurer ou les supprimer définitivement.</p>
    <div id="adminArchives"></div>
   </section>
  </section>
 </section>
 </main>
 
-<footer>FLUKI GROUPE CENTRAL DE LIKASI �� H��ritage du Saint-Esprit</footer>
+<footer>FLUKI GROUPE CENTRAL DE LIKASI • Héritage du Saint-Esprit</footer>
 <div id="printZone"></div>
 
 <div id="imageViewer" class="hidden">
- <button type="button" id="closeImageViewer">��� Fermer</button>
+ <button type="button" id="closeImageViewer">… Fermer</button>
  <img id="viewerImage" src="" alt="Photo agrandie">
 </div>
 
@@ -332,7 +332,7 @@ const VAPID_PUBLIC_KEY="BEV-4Cztv_52ahWMrSwb9OrtL6q0-o-wAfXcrRbhWD-XUbQEuzOD-2b1
 let messaging=null;
 
 const $=id=>document.getElementById(id);
-const parts=["FL��TE 1","FL��TE 2","FL��TE 3","FL��TE 4","BATTERIE"];
+const parts=["FLÛTE 1","FLÛTE 2","FLÛTE 3","FLÛTE 4","BATTERIE"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const entries=o=>Object.entries(o||{}).map(([id,v])=>({id,...(v||{})}));
 let members={},activities={},news={},currentActivity=null,currentUser=null,lastEvaluation=[];
@@ -377,7 +377,7 @@ $("enableNotificationsBtn")?.addEventListener("click",async()=>{
   const registration=await navigator.serviceWorker.register("./firebase-messaging-sw.js");
   const token=await getToken(messaging,{vapidKey:VAPID_PUBLIC_KEY,serviceWorkerRegistration:registration});
   if(!token)throw new Error("Firebase n'a pas délivré de jeton FCM.");
-  const tokenKey=encodeURIComponent(token).replace(/\\./g,"%2E");
+  const tokenKey=encodeURIComponent(token).replace(/\./g,"%2E");
   await set(ref(db,"public/notificationTokens/"+tokenKey),{
    token,platform:"web",userAgent:navigator.userAgent,createdAt:Date.now(),updatedAt:Date.now()
   });
@@ -389,7 +389,6 @@ $("enableNotificationsBtn")?.addEventListener("click",async()=>{
   button.disabled=false;
  }
 });
-
 
 function dateText(d){
  if(!d)return "";
@@ -427,7 +426,7 @@ function newsImagesHTML(images){
  if(!Array.isArray(images)||!images.length)return "";
  return `<div class="news-gallery">${images.map(img=>{
   if(!img||!img.url||!/^https:\/\/res\.cloudinary\.com\//.test(img.url))return "";
-  return `<img class="news-photo" src="${esc(img.url)}" data-full-image="${esc(img.url)}" alt="Photo de l'actualit��" loading="lazy">`;
+  return `<img class="news-photo" src="${esc(img.url)}" data-full-image="${esc(img.url)}" alt="Photo de l'actualité" loading="lazy">`;
  }).join("")}</div>`;
 }
 
@@ -437,7 +436,7 @@ async function uploadNewsPhoto(file){
  formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
  const response=await fetch(CLOUDINARY_UPLOAD_URL,{method:"POST",body:formData});
  const result=await response.json();
- if(!response.ok||!result.secure_url||!result.public_id)throw new Error(result.error?.message||"��chec de l'envoi d'une photo.");
+ if(!response.ok||!result.secure_url||!result.public_id)throw new Error(result.error?.message||"Échec de l'envoi d'une photo.");
  return {url:result.secure_url,publicId:result.public_id};
 }
 
@@ -470,7 +469,7 @@ document.querySelectorAll("[data-admin-tab]").forEach(b=>b.onclick=()=>showAdmin
 window.printSection=function(elementId,object){
  const source=$(elementId);
  if(!source)return;
- const answer=prompt("Partitions �� imprimer, s��par��es par une virgule.\nLaissez vide pour toutes les partitions.\n\n"+parts.join(", "), "");
+ const answer=prompt("Partitions à imprimer, séparées par une virgule.\nLaissez vide pour toutes les partitions.\n\n"+parts.join(", "), "");
  if(answer===null)return;
  let selected=answer.trim()?answer.split(",").map(x=>x.trim().toUpperCase()):parts.slice();
  selected=selected.map(x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,""));
@@ -482,7 +481,7 @@ window.printSection=function(elementId,object){
  const zone=$("printZone");
  zone.innerHTML=`
   <div class="print-watermark">FLUKI GROUPE CENTRAL DE LIKASI</div>
-  <div class="print-header">FLUKI ��� GROUPE CENTRAL DE LIKASI | H��RITAGE DU SAINT-ESPRIT</div>
+  <div class="print-header">FLUKI … GROUPE CENTRAL DE LIKASI | HÉRITAGE DU SAINT-ESPRIT</div>
   <div class="print-object">OBJET : ${esc(object)}</div>
   <div class="print-content"></div>
   <div class="print-footer">LE BUREAU TECHNIQUE<br>DT JONATHAN S.M</div>`;
@@ -540,7 +539,7 @@ function renderCommentsHTML(newsId,comments){
    <label>Votre nom</label>
    <input name="commentName" maxlength="60" required placeholder="Entrez votre nom">
    <label>Votre commentaire</label>
-   <textarea name="commentMessage" maxlength="1000" required placeholder="��crivez votre commentaire..."></textarea>
+   <textarea name="commentMessage" maxlength="1000" required placeholder="Écrivez votre commentaire..."></textarea>
    <button type="submit">Publier le commentaire</button>
   </form>
  </div>`;
@@ -577,7 +576,7 @@ async function renderNewsComments(){
     await set(commentRef,{name,message,createdAt:Date.now()});
     form.elements.commentMessage.value="";
     await renderNewsComments();
-    setStatus("Commentaire publi�� avec succ��s.");
+    setStatus("Commentaire publié avec succès.");
    }catch(error){
     console.error(error);
     alert("Impossible de publier le commentaire : "+error.message);
@@ -590,11 +589,11 @@ async function renderNewsComments(){
  document.querySelectorAll("[data-delete-comment]").forEach(button=>{
   button.onclick=async()=>{
    if(!isAdminUser(currentUser))return;
-   if(!confirm("Supprimer d��finitivement ce commentaire ?"))return;
+   if(!confirm("Supprimer définitivement ce commentaire ?"))return;
    try{
     await remove(ref(db,"public/newsComments/"+button.dataset.deleteComment+"/"+button.dataset.commentId));
     await renderNewsComments();
-    setStatus("Commentaire supprim��.");
+    setStatus("Commentaire supprimé.");
    }catch(error){
     alert("Suppression impossible : "+error.message);
    }
@@ -610,16 +609,16 @@ function renderPublicNews(){
    <p>${esc(n.body).replace(/\n/g,"<br>")}</p>
    ${newsImagesHTML(n.images)}
    <small>${new Date(n.createdAt||Date.now()).toLocaleString("fr-FR")}</small>
-   <div data-news-comments="${esc(n.id)}"><p class="muted">Chargement des commentaires���</p></div>
+   <div data-news-comments="${esc(n.id)}"><p class="muted">Chargement des commentaires…</p></div>
   </article>
- `).join(""):"<p class='muted'>Aucune actualit�� publi��e pour le moment.</p>";
+ `).join(""):"<p class='muted'>Aucune actualité publiée pour le moment.</p>";
  renderNewsComments();
 }
 
 function renderPublicMembers(){
  $("publicMembers").innerHTML=parts.map(p=>{
   const list=sortedMembers(p);
-  return `<h3>${p} (${list.length})</h3><div class="table-wrap"><table><thead><tr><th>N��</th><th>Nom complet</th></tr></thead><tbody>${list.map((m,i)=>`<tr data-partition="${esc(p)}"><td>${i+1}</td><td>${memberNameHTML(m)}</td></tr>`).join("")||"<tr><td colspan='2'>Aucun membre enregistr��.</td></tr>"}</tbody></table></div>`;
+  return `<h3>${p} (${list.length})</h3><div class="table-wrap"><table><thead><tr><th>N°</th><th>Nom complet</th></tr></thead><tbody>${list.map((m,i)=>`<tr data-partition="${esc(p)}"><td>${i+1}</td><td>${memberNameHTML(m)}</td></tr>`).join("")||"<tr><td colspan='2'>Aucun membre enregistré.</td></tr>"}</tbody></table></div>`;
  }).join("");
 }
 
@@ -627,8 +626,8 @@ function renderPublicRehearsals(){
  const list=entries(activities).filter(a=>!a.archived).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  $("publicRehearsals").innerHTML=list.length?list.map(a=>{
   const sessions=a.sessions||[];
-  return `<article class="newsitem"><h3>${esc(a.name)}</h3>${a.songs?`<p><b>Morceaux :</b> ${esc(a.songs).replace(/\n/g,"<br>")}</p>`:""}<p><b>S��ances pr��vues (${sessions.length}) :</b></p><ul>${sessions.map(s=>`<li>${esc(dateText(s.date))}</li>`).join("")}</ul><button data-rehearsal-register="${a.id}">Consulter les pr��sences</button></article>`;
- }).join(""):"<p class='muted'>Aucune activit�� de r��p��tition publi��e.</p>";
+  return `<article class="newsitem"><h3>${esc(a.name)}</h3>${a.songs?`<p><b>Morceaux :</b> ${esc(a.songs).replace(/\n/g,"<br>")}</p>`:""}<p><b>Séances prévues (${sessions.length}) :</b></p><ul>${sessions.map(s=>`<li>${esc(dateText(s.date))}</li>`).join("")}</ul><button data-rehearsal-register="${a.id}">Consulter les présences</button></article>`;
+ }).join(""):"<p class='muted'>Aucune activité de répétition publiée.</p>";
  document.querySelectorAll("[data-rehearsal-register]").forEach(b=>b.onclick=()=>{
   showPublicTab("publicRegisterTab");openRegister(b.dataset.rehearsalRegister,true);
  });
@@ -639,27 +638,27 @@ function renderPublicRegisterList(){
  $("publicRegisterList").innerHTML=list.length?list.map(a=>`
   <article class="newsitem">
    <h3>${esc(a.name)}</h3>
-   <p>${a.archived?'<span class="pill">Activit�� archiv��e</span>':'<span class="pill">Activit�� en cours</span>'}</p>
-   <small>${(a.sessions||[]).length} s��ance(s) pr��vue(s)</small>
-   <div class="actions"><button data-public-register="${a.id}">Consulter les pr��sences</button></div>
+   <p>${a.archived?'<span class="pill">Activité archivée</span>':'<span class="pill">Activité en cours</span>'}</p>
+   <small>${(a.sessions||[]).length} séance(s) prévue(s)</small>
+   <div class="actions"><button data-public-register="${a.id}">Consulter les présences</button></div>
   </article>
- `).join(""):"<p class='muted'>Aucune activit�� enregistr��e.</p>";
+ `).join(""):"<p class='muted'>Aucune activité enregistrée.</p>";
  document.querySelectorAll("[data-public-register]").forEach(b=>{b.onclick=()=>openRegister(b.dataset.publicRegister,true);});
 }
 
 function renderEvaluationHTML(rows){
- if(!rows.length)return "<p>Aucun membre n'est encore enregistr��.</p>";
+ if(!rows.length)return "<p>Aucun membre n'est encore enregistré.</p>";
  const total=rows[0]?.total||0;
- return `<p><b>${total}</b> s��ance(s) cumul��e(s) �� <b>${rows.length}</b> membre(s) �� seuil : <b>75 %</b></p>
- <div class="table-wrap"><table><thead><tr><th>Partition</th><th>Membre</th><th>Pr��sent</th><th>Retard</th><th>Abs. justifi��e</th><th>Absent</th><th>Participation</th><th>Taux</th><th>R��sultat</th></tr></thead><tbody>${rows.map(r=>`<tr data-partition="${esc(r.partition)}"><td>${esc(r.partition)}</td><td>${memberNameHTML(r)}</td><td>${r.present}</td><td>${r.late}</td><td>${r.justified}</td><td>${r.absent}</td><td>${r.attended}/${r.total}</td><td>${r.percent}%</td><td>${r.eligible?'<span class="pill">Admissible</span>':(total?"Non admissible":"En attente")}</td></tr>`).join("")}</tbody></table></div>`;
+ return `<p><b>${total}</b> séance(s) cumulée(s) pour <b>${rows.length}</b> membre(s) au seuil : <b>75 %</b></p>
+ <div class="table-wrap"><table><thead><tr><th>Partition</th><th>Membre</th><th>Présent</th><th>Retard</th><th>Abs. justifiée</th><th>Absent</th><th>Participation</th><th>Taux</th><th>Résultat</th></tr></thead><tbody>${rows.map(r=>`<tr data-partition="${esc(r.partition)}"><td>${esc(r.partition)}</td><td>${memberNameHTML(r)}</td><td>${r.present}</td><td>${r.late}</td><td>${r.justified}</td><td>${r.absent}</td><td>${r.attended}/${r.total}</td><td>${r.percent}%</td><td>${r.eligible?'<span class="pill">Admissible</span>':(total?"Non admissible":"En attente")}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function renderProductionHTML(rows){
- if(!rows.length)return "<p>Aucun membre n'est encore enregistr��.</p>";
+ if(!rows.length)return "<p>Aucun membre n'est encore enregistré.</p>";
  const eligible=rows.filter(r=>r.eligible);
  return `<div class="notice">${eligible.length} membre(s) admissible(s) sur ${rows.length}.</div>`+parts.map(p=>{
   const list=eligible.filter(m=>m.partition===p);
-  return `<section data-partition="${esc(p)}"><h3>${p} (${list.length})</h3><ul>${list.map(m=>`<li>${memberNameHTML(m)} ��� ${m.percent}%</li>`).join("")||"<li>Aucun membre admissible.</li>"}</ul></section>`;
+  return `<section data-partition="${esc(p)}"><h3>${p} (${list.length})</h3><ul>${list.map(m=>`<li>${memberNameHTML(m)} … ${m.percent}%</li>`).join("")||"<li>Aucun membre admissible.</li>"}</ul></section>`;
  }).join("");
 }
 
@@ -679,10 +678,10 @@ function renderAdminNews(){
    <button class="secondary" data-edit-news="${n.id}">Modifier</button>
    <button class="danger" data-del-news="${n.id}">Supprimer</button>
   </div>
- </div>`).join("")||"<p>Aucune actualit��.</p>";
+ </div>`).join("")||"<p>Aucune actualité.</p>";
 
  document.querySelectorAll("[data-del-news]").forEach(b=>b.onclick=async()=>{
-  if(confirm("Supprimer cette actualit�� ?")){
+  if(confirm("Supprimer cette actualité ?")){
    await remove(ref(db,"public/news/"+b.dataset.delNews));
    await remove(ref(db,"public/newsComments/"+b.dataset.delNews));
    await loadData();
@@ -710,24 +709,24 @@ async function moveMember(id,direction){
 }
 
 async function uploadMemberPhoto(id,file){
- if(!isAdminUser(currentUser))return alert("Action r��serv��e �� l'administrateur.");
+ if(!isAdminUser(currentUser))return alert("Action réservée à l'administrateur.");
  if(!file)return;
  const allowedTypes=["image/jpeg","image/png","image/webp"];
  if(!allowedTypes.includes(file.type))return alert("Choisissez une photo au format JPG, PNG ou WEBP.");
- if(file.size>5*1024*1024)return alert("La photo ne doit pas d��passer 5 Mo.");
+ if(file.size>5*1024*1024)return alert("La photo ne doit pas dépasser 5 Mo.");
  const old=members[id];if(!old)return alert("Membre introuvable.");
  try{
-  setStatus("Envoi de la photo vers Cloudinary���");
+  setStatus("Envoi de la photo vers Cloudinary…");
   const formData=new FormData();formData.append("file",file);formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
   const response=await fetch(CLOUDINARY_UPLOAD_URL,{method:"POST",body:formData});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error?.message||"Erreur pendant l'envoi vers Cloudinary.");
-  if(!result.secure_url||!result.public_id)throw new Error("Cloudinary n'a pas retourn�� les informations de la photo.");
+  if(!result.secure_url||!result.public_id)throw new Error("Cloudinary n'a pas retourné les informations de la photo.");
   await update(ref(db,"members/"+id),{photoURL:result.secure_url,photoPublicId:result.public_id,photoPath:null});
-  if(old.photoPath){try{await deleteObject(storageRef(storage,old.photoPath));}catch(e){console.warn("Ancienne photo Firebase non supprim��e :",e);}}
-  await loadData();setStatus("Photo du membre mise �� jour avec succ��s.");
+  if(old.photoPath){try{await deleteObject(storageRef(storage,old.photoPath));}catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}}
+  await loadData();setStatus("Photo du membre mise à jour avec succès.");
  }catch(e){
-  console.error("Erreur Cloudinary :",e);setStatus("��chec de l'envoi de la photo.",true);alert("Impossible d'envoyer la photo : "+e.message);
+  console.error("Erreur Cloudinary :",e);setStatus("Échec de l'envoi de la photo.",true);alert("Impossible d'envoyer la photo : "+e.message);
  }
 }
 
@@ -735,9 +734,9 @@ async function deleteMemberPhoto(id){
  if(!isAdminUser(currentUser)||!confirm("Supprimer la photo de ce membre ?"))return;
  const m=members[id];if(!m)return;
  try{
-  if(m.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){console.warn("Ancienne photo Firebase non supprim��e :",e);}}
+  if(m.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){console.warn("Ancienne photo Firebase non supprimée :",e);}}
   await update(ref(db,"members/"+id),{photoURL:null,photoPath:null,photoPublicId:null});
-  await loadData();setStatus("Photo retir��e du profil.");
+  await loadData();setStatus("Photo retirée du profil.");
  }catch(e){console.error(e);alert("Erreur : "+e.message);}
 }
 
@@ -748,7 +747,7 @@ function renderMembers(){
   <tr data-partition="${esc(p)}">
    <td>${memberNameHTML(m)}</td>
    <td class="photo-cell"><input type="file" accept="image/jpeg,image/png,image/webp" data-photo-input="${m.id}">${m.photoURL?`<button class="danger" data-delete-photo="${m.id}">Retirer photo</button>`:""}</td>
-   <td><span class="order-buttons"><button class="secondary" data-move-up="${m.id}" ${i===0?"disabled":""}>���</button><button class="secondary" data-move-down="${m.id}" ${i===list.length-1?"disabled":""}>���</button></span><button class="secondary" data-edit-member="${m.id}">Modifier</button><button class="danger" data-del-member="${m.id}">Supprimer</button></td>
+   <td><span class="order-buttons"><button class="secondary" data-move-up="${m.id}" ${i===0?"disabled":""}>…</button><button class="secondary" data-move-down="${m.id}" ${i===list.length-1?"disabled":""}>…</button></span><button class="secondary" data-edit-member="${m.id}">Modifier</button><button class="danger" data-del-member="${m.id}">Supprimer</button></td>
   </tr>`).join("")||"<tr><td colspan='3'>Aucun membre</td></tr>"}</tbody></table></div>`;
  }).join("");
 
@@ -758,7 +757,7 @@ function renderMembers(){
  document.querySelectorAll("[data-move-down]").forEach(b=>b.onclick=()=>moveMember(b.dataset.moveDown,1));
 
  document.querySelectorAll("[data-del-member]").forEach(b=>b.onclick=async()=>{
-  if(confirm("Supprimer ce membre ? Les anciennes pr��sences li��es �� son identifiant seront conserv��es dans les activit��s.")){
+  if(confirm("Supprimer ce membre ? Les anciennes présences liées à son identifiant seront conservées dans les activités.")){
    const m=members[b.dataset.delMember];
    if(m?.photoPath){try{await deleteObject(storageRef(storage,m.photoPath));}catch(e){}}
    await remove(ref(db,"members/"+b.dataset.delMember));await loadData();
@@ -768,7 +767,7 @@ function renderMembers(){
  document.querySelectorAll("[data-edit-member]").forEach(b=>b.onclick=async()=>{
   const m=members[b.dataset.editMember];if(!m)return;
   const name=prompt("Nom complet :",m.name||"");if(name===null)return;
-  const partition=prompt("Partition (FL��TE 1, FL��TE 2, FL��TE 3, FL��TE 4 ou BATTERIE) :",m.partition||"");if(partition===null)return;
+  const partition=prompt("Partition (FLÛTE 1, FLÛTE 2, FLÛTE 3, FLÛTE 4 ou BATTERIE) :",m.partition||"");if(partition===null)return;
   if(!parts.includes(partition.trim()))return alert("Partition non reconnue.");
   const newPart=partition.trim(),changes={name:name.trim(),partition:newPart};
   if(newPart!==m.partition){const list=sortedMembers(newPart);changes.order=list.length;}
@@ -779,26 +778,26 @@ function renderMembers(){
 function renderActivities(){
  const list=entries(activities).filter(a=>!a.archived).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  $("activitiesList").innerHTML=list.map(a=>`
- <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" �� ")}</small>
- <div class="actions"><button data-open="${a.id}">Ouvrir le registre</button><button class="secondary" data-edit-activity="${a.id}">Modifier</button><button class="secondary" data-archive-activity="${a.id}">Archiver</button><button class="danger" data-del-activity="${a.id}">Supprimer</button></div></div>`).join("")||"<p>Aucune activit�� active.</p>";
+ <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" • ")}</small>
+ <div class="actions"><button data-open="${a.id}">Ouvrir le registre</button><button class="secondary" data-edit-activity="${a.id}">Modifier</button><button class="secondary" data-archive-activity="${a.id}">Archiver</button><button class="danger" data-del-activity="${a.id}">Supprimer</button></div></div>`).join("")||"<p>Aucune activité active.</p>";
 
  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openRegister(b.dataset.open,false));
  document.querySelectorAll("[data-archive-activity]").forEach(b=>b.onclick=async()=>{
-  if(confirm("Archiver cette activit�� ? Ses s��ances et ses pr��sences seront conserv��es.")){
+  if(confirm("Archiver cette activité ? Ses séances et ses présences seront conservées.")){
    await update(ref(db,"rehearsals/"+b.dataset.archiveActivity),{archived:true,archivedAt:Date.now()});
    $("attendanceArea").classList.add("hidden");await loadData();
   }
  });
  document.querySelectorAll("[data-del-activity]").forEach(b=>b.onclick=async()=>{
-  if(confirm("Supprimer d��finitivement cette activit�� et toutes ses pr��sences ? Cette action est irr��versible.")){
+  if(confirm("Supprimer définitivement cette activité et toutes ses présences ? Cette action est irréversible.")){
    await remove(ref(db,"rehearsals/"+b.dataset.delActivity));$("attendanceArea").classList.add("hidden");await loadData();
   }
  });
  document.querySelectorAll("[data-edit-activity]").forEach(b=>b.onclick=async()=>{
   const a=activities[b.dataset.editActivity];if(!a)return;
-  const name=prompt("Nom de l'activit�� :",a.name||"");if(name===null)return;
-  const songs=prompt("Morceaux �� r��p��ter :",a.songs||"");if(songs===null)return;
-  const dates=prompt("Dates des s��ances, une date AAAA-MM-JJ par ligne :",(a.sessions||[]).map(s=>s.date).join("\n"));if(dates===null)return;
+  const name=prompt("Nom de l'activité :",a.name||"");if(name===null)return;
+  const songs=prompt("Morceaux à répéter :",a.songs||"");if(songs===null)return;
+  const dates=prompt("Dates des séances, une date AAAA-MM-JJ par ligne :",(a.sessions||[]).map(s=>s.date).join("\n"));if(dates===null)return;
   const parsed=[...new Set(dates.split(/\n|,/).map(x=>x.trim()).filter(Boolean))];
   if(parsed.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)))return alert("Une date n'est pas au format AAAA-MM-JJ.");
   const old=a.sessions||[],newSessions=parsed.sort().map(date=>({date})),attendance={...(a.attendance||{})};
@@ -810,22 +809,22 @@ function renderActivities(){
 function renderArchives(){
  const archived=entries(activities).filter(a=>a.archived).sort((a,b)=>(b.archivedAt||0)-(a.archivedAt||0));
  const html=archived.length?archived.map(a=>`
- <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" �� ")}</small><div class="actions"><button data-public-archive-open="${a.id}">Consulter le registre</button></div></div>`).join(""):"<p class='muted'>Aucune activit�� archiv��e.</p>";
+ <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>${(a.sessions||[]).map(s=>dateText(s.date)).join(" • ")}</small><div class="actions"><button data-public-archive-open="${a.id}">Consulter le registre</button></div></div>`).join(""):"<p class='muted'>Aucune activité archivée.</p>";
  $("publicArchives").innerHTML=html;
 
  $("adminArchives").innerHTML=archived.length?archived.map(a=>`
- <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>Archiv��e le : ${a.archivedAt?new Date(a.archivedAt).toLocaleString("fr-FR"):"Date inconnue"}</small><p>${(a.sessions||[]).length} s��ance(s) enregistr��e(s).</p>
- <div class="actions"><button data-admin-archive-open="${a.id}">Voir le registre</button><button class="secondary" data-restore-archive="${a.id}">Restaurer</button><button class="danger" data-permanent-delete="${a.id}">Supprimer d��finitivement</button></div></div>`).join(""):"<p class='muted'>Aucune activit�� archiv��e.</p>";
+ <div class="newsitem"><b>${esc(a.name)}</b><p>${esc(a.songs||"")}</p><small>Archivée le : ${a.archivedAt?new Date(a.archivedAt).toLocaleString("fr-FR"):"Date inconnue"}</small><p>${(a.sessions||[]).length} séance(s) enregistrée(s).</p>
+ <div class="actions"><button data-admin-archive-open="${a.id}">Voir le registre</button><button class="secondary" data-restore-archive="${a.id}">Restaurer</button><button class="danger" data-permanent-delete="${a.id}">Supprimer définitivement</button></div></div>`).join(""):"<p class='muted'>Aucune activité archivée.</p>";
 
  document.querySelectorAll("[data-public-archive-open]").forEach(b=>b.onclick=()=>{showPublicTab("publicRegisterTab");openRegister(b.dataset.publicArchiveOpen,true);});
  document.querySelectorAll("[data-admin-archive-open]").forEach(b=>b.onclick=()=>openRegister(b.dataset.adminArchiveOpen,true));
  document.querySelectorAll("[data-restore-archive]").forEach(b=>b.onclick=async()=>{
-  if(confirm("Restaurer cette activit�� dans les r��p��titions actives ?")){
+  if(confirm("Restaurer cette activité dans les répétitions actives ?")){
    await update(ref(db,"rehearsals/"+b.dataset.restoreArchive),{archived:false,archivedAt:null});$("attendanceArea").classList.add("hidden");await loadData();
   }
  });
  document.querySelectorAll("[data-permanent-delete]").forEach(b=>b.onclick=async()=>{
-  if(confirm("ATTENTION : supprimer d��finitivement cette activit�� et toutes ses pr��sences ? Cette action est irr��versible.")){
+  if(confirm("ATTENTION : supprimer définitivement cette activité et toutes ses présences ? Cette action est irréversible.")){
    await remove(ref(db,"rehearsals/"+b.dataset.permanentDelete));$("attendanceArea").classList.add("hidden");await loadData();
   }
  });
@@ -842,14 +841,14 @@ async function openRegister(id,readOnly=false){
  area.innerHTML=`
  <div class="card">
   <h2>Registre : ${esc(a.name)}</h2>
-  ${a.archived?'<span class="pill">Archive ��� consultation</span>':readOnly?'<span class="pill">Consultation publique</span>':""}
+  ${a.archived?'<span class="pill">Archive … consultation</span>':readOnly?'<span class="pill">Consultation publique</span>':""}
   <p>${esc(a.songs||"")}</p>
-  <label>S��ance</label>
+  <label>Séance</label>
   <select id="sessionSelect">${(a.sessions||[]).map((s,i)=>`<option value="${i}">${esc(dateText(s.date))}</option>`).join("")}</select>
   <div class="table-wrap"><table><thead><tr><th>Partition</th><th>Membre</th><th>Statut</th></tr></thead>
-   <tbody>${list.map(m=>`<tr data-partition="${esc(m.partition)}"><td>${esc(m.partition)}</td><td>${memberNameHTML(m)}</td><td>${readOnly?'<span data-status-label="'+m.id+'">���</span>':`<select data-presence="${m.id}"><option value="absent">Absent</option><option value="present">Pr��sent</option><option value="late">En retard</option><option value="justified">Absence justifi��e</option></select>`}</td></tr>`).join("")||"<tr><td colspan='3'>Aucun membre enregistr��.</td></tr>"}</tbody>
+   <tbody>${list.map(m=>`<tr data-partition="${esc(m.partition)}"><td>${esc(m.partition)}</td><td>${memberNameHTML(m)}</td><td>${readOnly?'<span data-status-label="'+m.id+'">…</span>':`<select data-presence="${m.id}"><option value="absent">Absent</option><option value="present">Présent</option><option value="late">En retard</option><option value="justified">Absence justifiée</option></select>`}</td></tr>`).join("")||"<tr><td colspan='3'>Aucun membre enregistré.</td></tr>"}</tbody>
   </table></div>
-  <div class="actions">${readOnly?"":'<button id="saveRegister">Enregistrer les pr��sences</button>'}<button class="secondary" id="printRegister">Imprimer</button></div>
+  <div class="actions">${readOnly?"":'<button id="saveRegister">Enregistrer les présences</button>'}<button class="secondary" id="printRegister">Imprimer</button></div>
   <div id="registerMsg" class="notice hidden"></div>
  </div>`;
 
@@ -860,7 +859,7 @@ async function openRegister(id,readOnly=false){
   if(readOnly){
    document.querySelectorAll("[data-status-label]").forEach(el=>{
     const v=saved[el.dataset.statusLabel]||"absent";
-    const labels={present:"Pr��sent",late:"En retard",absent:"Absent",justified:"Absence justifi��e"};
+    const labels={present:"Présent",late:"En retard",absent:"Absent",justified:"Absence justifiée"};
     el.textContent=labels[v]||"Absent";
     el.className=v==="present"?"status-present":v==="late"?"status-late":v==="justified"?"status-justified":"status-absent";
    });
@@ -870,14 +869,14 @@ async function openRegister(id,readOnly=false){
  await fill();
  if(!readOnly){
   $("saveRegister").onclick=async()=>{
-   if(!isAdminUser(currentUser))return alert("Action r��serv��e �� l'administrateur.");
+   if(!isAdminUser(currentUser))return alert("Action réservée à l'administrateur.");
    const data={};document.querySelectorAll("[data-presence]").forEach(el=>data[el.dataset.presence]=el.value);
    await set(ref(db,`rehearsals/${id}/attendance/${$("sessionSelect").value}`),data);
-   $("registerMsg").textContent="Pr��sences enregistr��es.";$("registerMsg").classList.remove("hidden");
+   $("registerMsg").textContent="Présences enregistrées.";$("registerMsg").classList.remove("hidden");
    await loadData();await fill();
   };
  }
- $("printRegister").onclick=()=>printSection(area.id,"REGISTRE DES PR��SENCES ��� "+a.name);
+ $("printRegister").onclick=()=>printSection(area.id,"REGISTRE DES PRÉSENCES — "+a.name);
  area.scrollIntoView({behavior:"smooth"});
 }
 
@@ -885,10 +884,10 @@ function runSearch(query,target){
  const q=query.trim().toLocaleLowerCase("fr"),box=$(target);
  if(!q){box.innerHTML="";return;}
  const results=[];
- entries(members).forEach(m=>{if((m.name||"").toLocaleLowerCase("fr").includes(q)||(m.partition||"").toLocaleLowerCase("fr").includes(q))results.push({type:"member",id:m.id,title:m.name,detail:"Membre �� "+m.partition});});
- entries(news).forEach(n=>{if(((n.title||"")+" "+(n.body||"")).toLocaleLowerCase("fr").includes(q))results.push({type:"news",id:n.id,title:n.title,detail:"Actualit��"});});
- entries(activities).forEach(a=>{const text=[a.name,a.songs,...(a.sessions||[]).map(s=>s.date)].join(" ").toLocaleLowerCase("fr");if(text.includes(q))results.push({type:a.archived?"archive":"activity",id:a.id,title:a.name,detail:a.archived?"Activit�� archiv��e":"R��p��tition / activit��"});});
- if(!results.length){box.innerHTML="<div class='search-results'><div class='search-result'>Aucun r��sultat trouv��.</div></div>";return;}
+ entries(members).forEach(m=>{if((m.name||"").toLocaleLowerCase("fr").includes(q)||(m.partition||"").toLocaleLowerCase("fr").includes(q))results.push({type:"member",id:m.id,title:m.name,detail:"Membre de "+m.partition});});
+ entries(news).forEach(n=>{if(((n.title||"")+" "+(n.body||"")).toLocaleLowerCase("fr").includes(q))results.push({type:"news",id:n.id,title:n.title,detail:"Actualité"});});
+ entries(activities).forEach(a=>{const text=[a.name,a.songs,...(a.sessions||[]).map(s=>s.date)].join(" ").toLocaleLowerCase("fr");if(text.includes(q))results.push({type:a.archived?"archive":"activity",id:a.id,title:a.name,detail:a.archived?"Activité archivée":"Répétition / activité"});});
+ if(!results.length){box.innerHTML="<div class='search-results'><div class='search-result'>Aucun résultat trouvé.</div></div>";return;}
  box.innerHTML=`<div class="search-results">${results.slice(0,30).map(r=>`<div class="search-result"><b>${esc(r.title)}</b><br><small>${esc(r.detail)}</small><br><button class="secondary" data-search-type="${r.type}" data-search-id="${r.id}">Ouvrir</button></div>`).join("")}</div>`;
  box.querySelectorAll("[data-search-type]").forEach(b=>b.onclick=()=>{
   const type=b.dataset.searchType,id=b.dataset.searchId;
@@ -906,7 +905,7 @@ async function loadData(){
  members=m.val()||{};activities=a.val()||{};news=n.val()||{};
  renderPublicNews();renderPublicMembers();renderPublicRehearsals();renderPublicRegisterList();renderPublicEvaluation();renderArchives();
  if(isAdminUser(currentUser)){renderAdminNews();renderMembers();renderActivities();}
- setStatus("Informations mises �� jour.");
+ setStatus("Informations mises à jour.");
 }
 
 function updateRouteView(){
@@ -924,7 +923,7 @@ $("loginForm").onsubmit=async e=>{
  e.preventDefault();$("loginError").classList.add("hidden");
  try{
   const credential=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-  if(!isAdminUser(credential.user)){await signOut(auth);throw new Error("Ce compte n'est pas autoris�� �� administrer ce site.");}
+  if(!isAdminUser(credential.user)){await signOut(auth);throw new Error("Ce compte n'est pas autorisé à administrer ce site.");}
  }catch(err){$("loginError").textContent="Connexion impossible : "+(err.code||err.message);$("loginError").classList.remove("hidden");}
 };
 
@@ -934,11 +933,11 @@ $("refreshBtn").onclick=()=>loadData().catch(e=>setStatus("Erreur Firebase : "+e
 $("newsPhotos").onchange=()=>{
  const files=Array.from($("newsPhotos").files||[]),preview=$("newsPhotoPreview");
  preview.innerHTML="";
- if(files.length>20){alert("Vous pouvez s��lectionner au maximum 20 photos.");$("newsPhotos").value="";return;}
+ if(files.length>20){alert("Vous pouvez sélectionner au maximum 20 photos.");$("newsPhotos").value="";return;}
  for(const file of files){
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Format non autoris��. Utilisez JPG, PNG ou WEBP.");$("newsPhotos").value="";preview.innerHTML="";return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Format non autorisé. Utilisez JPG, PNG ou WEBP.");$("newsPhotos").value="";preview.innerHTML="";return;}
   if(file.size>5*1024*1024){alert("Chaque photo doit faire 5 Mo maximum.");$("newsPhotos").value="";preview.innerHTML="";return;}
-  const img=document.createElement("img");img.alt="Aper��u de la photo";img.src=URL.createObjectURL(file);preview.appendChild(img);
+  const img=document.createElement("img");img.alt="Aperçu de la photo";img.src=URL.createObjectURL(file);preview.appendChild(img);
  }
 };
 
@@ -948,20 +947,20 @@ $("newsForm").onsubmit=async e=>{
  if(!title||!body)return;
  if(files.length>20)return alert("Maximum 20 photos.");
  for(const file of files){
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("Format de photo non autoris��.");
-  if(file.size>5*1024*1024)return alert("Une photo d��passe 5 Mo.");
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("Format de photo non autorisé.");
+  if(file.size>5*1024*1024)return alert("Une photo dépasse 5 Mo.");
  }
  button.disabled=true;
  try{
   const images=[];
-  for(let i=0;i<files.length;i++){setStatus("Envoi de la photo "+(i+1)+" sur "+files.length+"���");images.push(await uploadNewsPhoto(files[i]));}
-  setStatus("Enregistrement de l'actualit�����");
+  for(let i=0;i<files.length;i++){setStatus("Envoi de la photo "+(i+1)+" sur "+files.length+"…");images.push(await uploadNewsPhoto(files[i]));}
+  setStatus("Enregistrement de l'actualité…");
   const publication={title,body,createdAt:Date.now()};
   if(images.length)publication.images=images;
   await set(push(ref(db,"public/news")),publication);
   e.target.reset();$("newsPhotoPreview").innerHTML="";
-  await loadData();setStatus("Actualit�� publi��e avec succ��s.");
- }catch(error){console.error(error);alert("La publication a ��chou�� : "+error.message);setStatus("��chec de la publication.",true);}
+  await loadData();setStatus("Actualité publiée avec succès.");
+ }catch(error){console.error(error);alert("La publication a échoué : "+error.message);setStatus("Échec de la publication.",true);}
  finally{button.disabled=false;}
 };
 
